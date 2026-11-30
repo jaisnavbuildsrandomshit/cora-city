@@ -225,7 +225,7 @@
     "title": "Competitors: global and Indian",
     "body": [
       "Global: Novamont, BASF, Corbion, NatureWorks (PLA).",
-      "India: corn-starch bag makers; few PLA packaging converters."
+      "India: corn-starch bag makers; PLA packaging converters look thin."
     ],
     "notes": "CMO. Global starch and bioplastics players include Novamont, Toray, BASF, Biome Bioplastics, Corbion and Plantic; PLA producers include NatureWorks, TotalEnergies Corbion and LG Chem. In India, our research lists corn-starch bag makers (Packman Packaging, Ecogem Bio-Tech, LaFabrica Craft) and a dairy cooperative milk-pouch pilot, and Indian PLA packaging converters look thin, which may be a positioning gap. That impression is not yet verified. China dominates volume and OEM supply.",
     "sourceLabel": "Cora project handoff notes"
@@ -234,7 +234,7 @@
     "n": 20,
     "id": "s20",
     "section": "Market and buyers",
-    "title": "Zomato Hyperpure as our sales channel",
+    "title": "Zomato Hyperpure: our proposed sales channel",
     "body": [
       "Hyperpure is where Bengaluru restaurants already buy supplies.",
       "Cora is applying to list as a seller; nothing is confirmed."
@@ -282,7 +282,7 @@
   {
     "n": 24,
     "id": "s24",
-    "section": "Pricing and pilot",
+    "section": "Operations and next steps",
     "title": "Example: a restaurant orders through Hyperpure",
     "subtitle": "Illustrative city example",
     "body": [
@@ -423,10 +423,9 @@
     "title": "Sources",
     "subtitle": "Where the facts come from",
     "body": [
-      "Cora materials dossier: https://claude.ai/artifact/TfagRq1afvBhQnQ6sWNCAc",
-      "Cora mock meeting, agenda and minutes: https://claude.ai/artifact/3pganDve6Gux2QGG6dUcjb",
-      "Cora meeting slide: https://claude.ai/artifact/GXkJNKLYdMKHm45L7CRPBq",
-      "Cora meeting minutes and agenda, 24 Nov 2026",
+      "Cora meeting minutes, 24 Nov 2026",
+      "Cora meeting agenda, 24 Nov 2026",
+      "Cora materials dossier",
       "Cora project handoff notes (competitors, materials)",
       "Cora investor pitch content (figures are assumptions)",
       "Research behind the handoff: patent records, PLA history"

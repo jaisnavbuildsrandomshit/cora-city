@@ -1,7 +1,7 @@
 // An illustrative example set in the model city; no live listings, orders or test results.
 const story = {
   24: {
-    section: 'Pricing and pilot', title: 'Example: a restaurant orders through Hyperpure',
+    section: 'Operations and next steps', title: 'Example: a restaurant orders through Hyperpure',
     notes: 'Illustrative example only: there is no live Hyperpure listing, order or test result. A restaurant orders packaging, and the robot picks the product that fits each food. Dry snacks suit a starch box. Hot curry would need CPLA, which is only a candidate until the hot-food and leak tests pass, so that line is held.',
     stages: [
       {
@@ -11,7 +11,7 @@ const story = {
       },
       {
         label: 'The robot matches product to food',
-        caption: 'Dry snacks: a starch (TPS) box. Hot curry: CPLA is only a candidate, pending heat, leak and food-contact tests. Foam is for dry protective packing only.',
+        caption: 'Dry snacks: a starch (TPS) box. Hot curry: CPLA is only a candidate until tests pass. Foam: dry protective packing only.',
         tool: '02 / PRODUCT FIT', position: [19.4, .15, 16],
       },
       {
@@ -52,7 +52,7 @@ const headings = [
   'Foam: starch that pops like popcorn', 'Every material has a limit', 'Match the product to the job',
   'Heat sets the limit', 'Hot food: CPLA is a candidate', 'Wet food rules out foam',
   'Compost claims say industrial only', 'Who buys first: food businesses', 'Cloud kitchens: delivery-heavy',
-  'Restaurants: predictable case price', 'Competitors: global and Indian', 'Zomato Hyperpure as our sales channel',
+  'Restaurants: predictable case price', 'Competitors: global and Indian', 'Zomato Hyperpure: our proposed sales channel',
   'Price must carry the platform margin', 'A sample order (assumptions)', 'Three months in Bengaluru',
   '', 'Operations: bulk, dry and cool', 'Customer service: guide and 24-hour reply',
   'Pilot gates decide what comes next', '', 'Decisions and next steps',

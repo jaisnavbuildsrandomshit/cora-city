@@ -2,7 +2,11 @@
 
 A real-time 3D browser presentation about **Cora**, a startup making corn-based packaging (boxes, film and foam) for food businesses. The camera flies over a miniature toy city, and a frosted glass panel at each stop carries the slide.
 
-Open `index.html` through any static web server (for example `py -m http.server 8941`), then go to `city3d/?city=miniature`. Use the arrow keys to move between stops.
+Live link (once published): https://jaisnavbuildsrandomshit.github.io/cora-city/
+
+To run it locally, serve this folder with any static web server (for example `py -m http.server 8941`), then open `city3d/?city=miniature`. Use the arrow keys to move between stops.
+
+The miniature city, camera route, traffic and glass panels come from the earlier RAG City presentation; every slide, diagram board and the robot example were rewritten for Cora.
 
 ## Contents
 
@@ -24,6 +28,10 @@ Open `index.html` through any static web server (for example `py -m http.server 
 
 - `city3d/` - the 3D scene, camera route, glass panel, traffic, robot and small diagrams.
 - `content/` - `manifest.json` (slides), `city-stops.json` (camera stops), `miniature-stations.json` (the six screens).
-- `media/` - screenshots.
+- `media/` - screenshots (`01-intro.jpg`, `02-materials.jpg`, `03-robot-order.jpg`, `04-sources.jpg`).
 
-City model and sky credits are in the in-app Sources dialog.
+## Credits
+
+- City model: "Downtown Toronto (Yonge and Dundas)" by Daniel Boxer, CC BY-NC 4.0 (https://sketchfab.com/3d-models/downtown-toronto-yonge-and-dundas-a867077e68b8443297d682bf4a21a1af, https://creativecommons.org/licenses/by-nc/4.0/). Source repository: https://github.com/danielboxer/vr-downtown-driving (MIT). Textures resized and re-encoded as WebP; geometry unchanged.
+- Sky: "Kloppenheim 05 Pure Sky" and "Kloofendal 48d Partly Cloudy (Pure Sky)" from Poly Haven (https://polyhaven.com), CC0, downscaled to 1024 x 512.
+- Full text: `city3d/assets/CREDITS.md`.
