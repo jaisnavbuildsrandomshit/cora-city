@@ -240,7 +240,7 @@ export function createMiniatureTraffic(scene) {
   const beams = batch(shadowGeometry, beamMaterial, count);
   beams.name = 'Moving vehicle headlights';
   const racer = makeRacer(fleet, geometry, shadowGeometry, shadowMaterial, lights, beamMaterial);
-  const colors = [0xd97058, 0xecc26a, 0xe3e7db, 0x6c9e86, 0x539bc5, 0x8292a4];
+  const colors = [0x17362a, 0xe8b931, 0xf4eedc, 0x6c9e86, 0x17362a, 0xd97058];   // Cora green, corn and cream
   const vehicles = loops.flatMap((loop, row) => Array.from({ length: loop.count }, (_, slot) => ({
     loop,
     start: (slot + 0.33 + (slot % 3) * 0.11) / loop.count,

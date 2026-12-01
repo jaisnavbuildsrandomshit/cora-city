@@ -14,12 +14,11 @@ const BOARD_OFFSET = [6.43, 0.32, 0.95];   // board position relative to the sta
 // The opening: a low sweep in from the south-west, along the front of the city, rising to reveal
 // it, then settling toward slide 1. The route continues into slide 1's resting shot.
 export const miniatureFlyover = [
-  { position: [-92, 7.5, 98], target: [-32, 4, 32], fov: 54 },
-  { position: [-64, 8.5, 78], target: [-22, 4, 28], fov: 54 },
-  { position: [-30, 11, 62], target: [-4, 4, 26], fov: 52 },
-  { position: [6, 20, 64], target: [2, 3, 18], fov: 50 },
-  { position: [18, 31, 56], target: [0, 3, 12], fov: 49 },
-  { position: [-8, 28, 52], target: [-18, 4, 24], fov: 50 },
+  { position: [-54, 5, 50], target: [-20, 6, 20], fov: 56 },
+  { position: [-36, 6.5, 52], target: [-8, 5, 22], fov: 54 },
+  { position: [-14, 11, 56], target: [4, 4, 22], fov: 52 },
+  { position: [8, 17, 58], target: [2, 3, 16], fov: 50 },
+  { position: [-8, 22, 50], target: [-18, 4, 24], fov: 50 },
 ];
 
 // Resting shot per slide. side/rise/back place the camera from its station centre (x, height, z);
@@ -38,7 +37,7 @@ const SHOTS = {
 };
 
 // Finale: a high pull-back from the north-west corner, taking in the whole city.
-const FINALE = { position: [-74, 66, -52], aim: [8, 0, 8], fov: 48, ndc: [0.7, 0.05] };
+const FINALE = { position: [-44, 27, -33], aim: [12, 2, 2], fov: 42, ndc: [0.55, 0.32] };
 
 // Chapter changes take a long, calm route over a different part of the model. The waypoints shape
 // the flight only; they never change a resting composition. Keep them at least 24 above the roofs
@@ -131,7 +130,7 @@ export function miniatureRoute(stops, stations) {
     const target = aimTarget(position, aim, shot.fov, shot.ndc);
 
     const scenic = finale ? {
-      via: [[36, 36, -30], [-6, 54, -58]], lookVia: [[22, 2, -4], [2, 0, 0]],
+      via: [[36, 32, -30], [-6, 38, -56]], lookVia: [[22, 2, -4], [2, 0, 0]],
     } : stationChange && SCENIC_TURNS.get(stop.slide);
     // Between stations without a scenic route, rise above the roofs rather than cut through them.
     const crossing = stationChange && previous.centre[2] !== z;

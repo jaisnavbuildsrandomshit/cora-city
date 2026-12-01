@@ -8,7 +8,7 @@ const FALLBACK_SKY_URL = new URL('./assets/sky.hdr', import.meta.url).href;
 const SKY_URL = new URL('./assets/sky-lowsun.hdr', import.meta.url).href;   // sun direction is measured from whichever loads
 const CITY_URL = new URL('./assets/downtown-hero/downtown.gltf', import.meta.url).href;
 const MINIATURE_URL = new URL('./assets/miniature-city.glb', import.meta.url);
-MINIATURE_URL.searchParams.set('v', '5');
+MINIATURE_URL.searchParams.set('v', '6');
 
 // Look
 const EXPOSURE = 0.85;
@@ -362,6 +362,12 @@ const LIGHT_PHASES = ['Auto', 'Day', 'Dusk', 'Night'];
 
 function createCityLighting(scene, city, dome, sun) {
   const streetLights = createStreetLighting(scene);
+  // Distant ground melts into the horizon colour of the sky dome, so the model has no visible edge.
+  const haze = new THREE.Color(BELOW_HORIZON);
+  const hazeDusk = new THREE.Color(.72, .22, .087);
+  const hazeNight = new THREE.Color(.018, .038, .077);
+  const hazeNow = new THREE.Color();
+  scene.fog = new THREE.Fog(haze.clone(), 150, 480);
   const moonlight = new THREE.HemisphereLight(0x89b8ff, 0x475266, 0);
   scene.add(moonlight);
   const materials = new Set();
@@ -389,6 +395,8 @@ function createCityLighting(scene, city, dome, sun) {
     const amount = instant ? 1 : 1 - Math.exp(-(mode === 0 ? .72 : 2.6) * dt);
     night += ((mode === 0 ? dark : [0, 0, .39, 1][mode]) - night) * amount;
     dusk += ((mode === 0 ? twilight : mode === 2 ? 1 : 0) - dusk) * amount;
+    hazeNow.copy(haze).lerp(hazeDusk, dusk * .72).lerp(hazeNight, night);
+    scene.fog.color.copy(hazeNow);
     dome.material.uniforms.night.value = night;
     dome.material.uniforms.twilight.value = dusk;
     if (!reducedMotion.matches) cloudTime = (cloudTime + dt) % 2500;
