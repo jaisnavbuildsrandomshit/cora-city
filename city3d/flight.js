@@ -485,7 +485,7 @@ export function createFlight({ camera, stops, miniature = false }) {
     move.t = Math.min(move.t + dt, move.T);
     const { t, T, Tc } = move;
     const u = t / T;
-    const cruise = miniature && move.m < .05;
+    const cruise = false;   // smooth ease-in/out for every move
     const progress = cruise ? cruiseEase(u) : ease(u, move.m);
     if (move.route) {
       const raw = move.from + move.delta * progress + move.residual * carry(t, Tc);

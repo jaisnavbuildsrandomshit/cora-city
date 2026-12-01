@@ -14,26 +14,24 @@ const BOARD_OFFSET = [6.43, 0.32, 0.95];   // board position relative to the sta
 // The opening: a low sweep in from the south-west, along the front of the city, rising to reveal
 // it, then settling toward slide 1. The route continues into slide 1's resting shot.
 export const miniatureFlyover = [
-  { position: [-54, 5, 50], target: [-20, 6, 20], fov: 56 },
-  { position: [-36, 6.5, 52], target: [-8, 5, 22], fov: 54 },
-  { position: [-14, 11, 56], target: [4, 4, 22], fov: 52 },
-  { position: [8, 17, 58], target: [2, 3, 16], fov: 50 },
-  { position: [-8, 22, 50], target: [-18, 4, 24], fov: 50 },
+  { position: [-54, 5, 50], target: [-20, 6, 20], fov: 54 },
+  { position: [-47, 6.5, 49], target: [-17, 5.5, 21], fov: 52 },
+  { position: [-39, 9, 45], target: [-15, 5, 22], fov: 50 },
 ];
 
 // Resting shot per slide. side/rise/back place the camera from its station centre (x, height, z);
 // ndc is where the board (or the aim point) sits in the frame: x -1..1 left to right, y -1..1 bottom
 // to top. Slides without a board use wide glass, so their aim point sits further right.
 const SHOTS = {
-  1: { side: -6, rise: 8.5, back: 11, fov: 52, ndc: [0.6, 0.18], aim: [2, 0.9, -2], products: { items: ['box'], ndc: [0.52, -0.12], size: 0.34 } },
-  2: { side: 1.5, rise: 3.6, back: 8, fov: 44, ndc: [0.66, 0.1] },
-  3: { side: -4, rise: 7, back: 13.5, fov: 56, ndc: [0.5, 0.4], products: { items: ['box', 'film', 'foam'], below: true, size: 0.4 } },
-  4: { side: 3.2, rise: 5.6, back: 9.5, fov: 44, ndc: [0.5, 0.42], products: { items: ['cpla', 'box'], below: true, size: 0.4 } },
-  5: { side: -7, rise: 10.5, back: 12, fov: 50, ndc: [0.66, 0.05] },
-  6: { side: 2.5, rise: 3.2, back: 11, fov: 48, ndc: [0.5, 0.4], products: { items: ['stack'], below: true, size: 0.4 } },
-  7: { side: 0, rise: 7.5, back: 15, fov: 56, ndc: [0.52, 0.0] },
+  1: { side: -6, rise: 7.5, back: 11, fov: 50, ndc: [0.6, 0.18], aim: [2, 0.9, -2], products: { items: ['box'], ndc: [0.52, -0.12], size: 0.34 } },
+  2: { side: 1.5, rise: 5, back: 9, fov: 48, ndc: [0.66, 0.1] },
+  3: { side: -4, rise: 7, back: 12, fov: 50, ndc: [0.5, 0.4], products: { items: ['box', 'film', 'foam'], below: true, size: 0.4 } },
+  4: { side: 3.2, rise: 6, back: 10, fov: 48, ndc: [0.5, 0.42], products: { items: ['cpla', 'box'], below: true, size: 0.4 } },
+  5: { side: -7, rise: 8, back: 11, fov: 48, ndc: [0.66, 0.05] },
+  6: { side: 2.5, rise: 5, back: 10.5, fov: 48, ndc: [0.5, 0.4], products: { items: ['stack'], below: true, size: 0.4 } },
+  7: { side: 0, rise: 7, back: 12.5, fov: 50, ndc: [0.52, 0.0] },
   8: { side: -4, rise: 6.5, back: 10.5, fov: 48, ndc: [0.52, 0.04] },
-  9: { side: -3.5, rise: 5.2, back: 8.5, fov: 48, ndc: [0.66, 0.2] },
+  9: { side: -3.5, rise: 6, back: 9, fov: 48, ndc: [0.66, 0.2] },
 };
 
 // Finale: a high pull-back from the north-west corner, taking in the whole city.
@@ -43,26 +41,8 @@ const FINALE = { position: [-44, 27, -33], aim: [12, 2, 2], fov: 42, ndc: [0.55,
 // the flight only; they never change a resting composition. Keep them at least 24 above the roofs
 // when they cross the city.
 const SCENIC_TURNS = new Map([
-  [3, {
-    via: [[-24, 30, 12], [-16, 31, 8], [-9, 28, 16]],
-    lookVia: [[-20, 3, 2], [-14, 3, -2], [-8, 3, 10]],
-  }],
-  [5, {
-    via: [[-8, 22, 50], [0, 25, 54], [4, 21, 48]],
-    lookVia: [[-6, 5, 26], [2, 5, 24], [8, 6, 24]],
-  }],
-  [7, {
-    via: [[10, 30, 10], [20, 31, 6], [25, 27, 14]],
-    lookVia: [[12, 4, 2], [22, 4, -2], [24, 5, 14]],
-  }],
-  [8, {
-    via: [[28, 30, 30], [20, 31, 22], [11, 28, 24]],
-    lookVia: [[22, 5, 14], [14, 7, 14], [9, 9, 12]],
-  }],
-  [9, {
-    via: [[2, 33, 14], [14, 35, 2], [26, 30, 8]],
-    lookVia: [[4, 3, 2], [18, 3, -8], [26, 4, -6]],
-  }],
+  [8, { via: [[24, 27, 28], [12, 26, 24]] }],
+  [9, { via: [[8, 28, 12], [24, 27, 2]] }],
 ]);
 
 const tan = (degrees) => Math.tan((degrees * Math.PI) / 360);
@@ -130,7 +110,7 @@ export function miniatureRoute(stops, stations) {
     const target = aimTarget(position, aim, shot.fov, shot.ndc);
 
     const scenic = finale ? {
-      via: [[36, 32, -30], [-6, 38, -56]], lookVia: [[22, 2, -4], [2, 0, 0]],
+      via: [[-8, 32, -14]],
     } : stationChange && SCENIC_TURNS.get(stop.slide);
     // Between stations without a scenic route, rise above the roofs rather than cut through them.
     const crossing = stationChange && previous.centre[2] !== z;
@@ -156,7 +136,7 @@ export function miniatureRoute(stops, stations) {
       // Slide changes inside a station and ordinary hops are level tracks; the long routes are
       // reserved for chapter turns and the finale.
       move: scenic ? 'fly' : 'track',
-      duration: scenic ? 8.5 : stationChange ? 4.2 : 3.2,
+      duration: finale ? 10 : scenic ? 10 : stationChange ? 7 : 3.6,
       via,
       lookVia: scenic?.lookVia,
       diagram,

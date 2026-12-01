@@ -11,7 +11,7 @@ const RESIZE_MS = 150;
 
 const canvas = document.getElementById('city');
 const miniature = new URLSearchParams(location.search).get('city') === 'miniature';
-const FLYOVER_DURATION = 15;
+const FLYOVER_DURATION = 22;
 let introWaypoints = null;
 // 'armed': camera holds at the flyover's first waypoint until Next; 'playing': flyover running.
 let introState = 'done';
