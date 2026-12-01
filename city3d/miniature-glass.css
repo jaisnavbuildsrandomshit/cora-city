@@ -66,11 +66,16 @@
   --glass-edge: 0 1px 2px rgb(0 6 18 / .5);
 }
 .cityglass-night .cityglass-card {
-  background:
-    radial-gradient(ellipse at 7% -25%, #ffffff1a, transparent 45%),
-    radial-gradient(ellipse at 111% 127%, #eaf7ff12, transparent 52%),
-    rgb(9 18 36 / .72);
+  border-color: #dff0ff40;
+  background: rgba(10, 16, 14, .82);
+  box-shadow: inset 0 1px 0 #ffffff1f, 0 3px 12px #0008, 0 24px 55px #000a;
 }
+.cityglass-night .cityglass-card::before {
+  background: linear-gradient(145deg, #ffffff40, #ffffff10 20%, #ffffff05 50%, #ffffff22 90%);
+}
+.cityglass-night .cityglass-card,
+.cityglass-night .cityglass-card a { color: var(--glass-text); }
+.cityglass-night .cityglass-shot { border-color: #ffffff60; box-shadow: 0 2px 8px #0006; }
 .cityglass-card.cityglass-final { width: min(60vw, 1150px); }
 .cityglass-kicker {
   margin: 0 0 .72em;
@@ -195,3 +200,4 @@
   backdrop-filter: none !important;
 }
 .cora-lowfx .cityglass-card { background-color: rgb(242 248 255 / .93); }
+.cora-lowfx .cityglass-night .cityglass-card { background-color: rgba(10, 16, 14, .94); }

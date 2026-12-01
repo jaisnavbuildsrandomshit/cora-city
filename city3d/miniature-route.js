@@ -40,10 +40,7 @@ const FINALE = { position: [-44, 27, -33], aim: [12, 2, 2], fov: 42, ndc: [0.55,
 // Chapter changes take a long, calm route over a different part of the model. The waypoints shape
 // the flight only; they never change a resting composition. Keep them at least 24 above the roofs
 // when they cross the city.
-const SCENIC_TURNS = new Map([
-  [8, { via: [[24, 27, 28], [12, 26, 24]] }],
-  [9, { via: [[8, 28, 12], [24, 27, 2]] }],
-]);
+const DIRECT_MOVES = new Set([8, 9]);   // straight, eased tracks between rest shots; no routed vias
 
 const tan = (degrees) => Math.tan((degrees * Math.PI) / 360);
 
@@ -109,12 +106,10 @@ export function miniatureRoute(stops, stations) {
     const aim = finale ? shot.aim : shot.aim ? [x + shot.aim[0], height + shot.aim[1], z + shot.aim[2]] : panel;
     const target = aimTarget(position, aim, shot.fov, shot.ndc);
 
-    const scenic = finale ? {
-      via: [[-8, 32, -14]],
-    } : stationChange && SCENIC_TURNS.get(stop.slide);
+    const direct = finale || DIRECT_MOVES.has(stop.slide);
     // Between stations without a scenic route, rise above the roofs rather than cut through them.
-    const crossing = stationChange && previous.centre[2] !== z;
-    const via = scenic?.via ?? (crossing ? [
+    const crossing = !direct && stationChange && previous.centre[2] !== z;
+    const via = (crossing ? [
       [previous.centre[0], 26, previous.centre[2] + 9],
       [position[0], 26, position[2]],
     ] : undefined);
@@ -135,10 +130,9 @@ export function miniatureRoute(stops, stations) {
       fov: shot.fov,
       // Slide changes inside a station and ordinary hops are level tracks; the long routes are
       // reserved for chapter turns and the finale.
-      move: scenic ? 'fly' : 'track',
-      duration: finale ? 10 : scenic ? 10 : stationChange ? 7 : 3.6,
+      move: 'track',
+      duration: finale ? 9 : direct ? 6.5 : stationChange ? 7 : 3.6,
       via,
-      lookVia: scenic?.lookVia,
       diagram,
       products: shot.products ? displayAt(position, target, shot.fov, panel, shot.products) : null,
     };
