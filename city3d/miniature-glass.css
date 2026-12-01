@@ -71,8 +71,7 @@
     radial-gradient(ellipse at 111% 127%, #eaf7ff12, transparent 52%),
     rgb(9 18 36 / .72);
 }
-.cityglass-card.cityglass-credits { width: 42vw; }
-.cityglass-robot-tour .cityglass-card { width: 43.5vw; }
+.cityglass-card.cityglass-final { width: min(60vw, 1150px); }
 .cityglass-kicker {
   margin: 0 0 .72em;
   color: var(--glass-text);
@@ -101,17 +100,6 @@
 }
 .cityglass-copy p { margin: 0; }
 .cityglass-copy p + p { margin-top: .27em; }
-.cityglass-sources { margin: 0; padding-left: 1.45em; }
-.cityglass-sources li + li { margin-top: .24em; }
-.cityglass-sources a {
-  color: inherit;
-  pointer-events: auto;
-  text-underline-offset: .15em;
-}
-.cityglass-meter { display: flex; gap: 5px; margin-top: .9em; }
-.cityglass-meter[hidden] { display: none; }
-.cityglass-meter span { flex: 1; height: 4px; border-radius: 99px; background: #d9f1ff43; }
-.cityglass-meter .cityglass-meter-done { background: #a6dfff; }
 
 .cityglass-landmark {
   position: absolute;
@@ -139,14 +127,26 @@
   border-left: 1px solid #f4fcffd0;
 }
 
-.cityglass-guide {
-  color: #e0fff7;
-  background: #0a242de8;
-  border-color: #90ffe0b8;
-  letter-spacing: .08em;
-  font-weight: 760;
-  text-shadow: 0 1px 2px rgb(0 6 18 / .6);
-  transform: translate(-50%, -125%);
+.cityglass-shots { margin: 1em 0 0; }
+.cityglass-shots[hidden] { display: none; }
+.cityglass-shot-row { display: flex; gap: .7em; }
+.cityglass-shot {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 11em;
+  height: clamp(64px, 12vh, 150px);
+  object-fit: cover;
+  border-radius: .8em;
+  border: 1px solid #ffffff90;
+  box-shadow: 0 2px 8px #10223733;
+  background: #e9eef4;
+}
+.cityglass-shot-note {
+  margin-top: .5em;
+  font: 500 clamp(10px, .82vw, 16px) "IBM Plex Mono", Consolas, monospace;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  opacity: .72;
 }
 
 .citydiagram-type {
@@ -174,8 +174,7 @@
 
 @media (max-aspect-ratio: 1/1) {
   .cityglass-card { left: 4vw; width: 92vw; top: 63%; max-height: 49%; padding: 1.1rem; }
-  .cityglass-card.cityglass-credits { width: 92vw; }
-  .cityglass-robot-tour .cityglass-card { width: 92vw; top: 74%; max-height: 34%; }
+  .cityglass-card.cityglass-final { width: 92vw; }
   .cityglass-title { font-size: clamp(23px, 5.2vw, 47px); }
   .cityglass-copy { font-size: clamp(15px, 3.2vw, 24px); }
 }

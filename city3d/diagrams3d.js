@@ -28,7 +28,7 @@ const ACCENT = 0xffd27a; // panel border
 
 const PW = 20;           // panel width, design units (diagrams are authored 20 wide)
 const DEFAULT_W = 20;    // metres
-const DIM = 0.5;         // brightness of an earlier demo stage
+const DIM = 0.5;         // brightness of an earlier step
 const CAP = 1.3;         // cap height of every label, design units (about 1.3 m on a 20 m panel)
 const NAME_PX = 76;
 const PX = CAP / (NAME_PX * 0.7);   // design units per label-canvas pixel
@@ -246,7 +246,7 @@ function labelCentre(l, w) {
 // Panel coordinates: x -10..10, y -h/2..h/2. The title sits in the top 1.7 units.
 
 const BOARDS = {
-  6: {
+  3: {
     title: 'Corn to three materials', h: 13,
     draw(r) {
       r.label('corn', -9.5, 0, E, { align: 'left' });
@@ -262,7 +262,7 @@ const BOARDS = {
     },
   },
 
-  12: {
+  4: {
     title: 'Heat limits', h: 13,
     draw(r) {
       r.label('PLA', -9.5, 1.9, W, { align: 'left' });
@@ -274,7 +274,7 @@ const BOARDS = {
     },
   },
 
-  20: {
+  6: {
     title: 'Sales channel', h: 13,
     draw(r) {
       const ys = [3.2, -0.4, -4.0];
@@ -290,7 +290,7 @@ const BOARDS = {
     },
   },
 
-  22: {
+  7: {
     title: 'Sample order, assumed', h: 13,
     draw(r) {
       const parts = [
@@ -311,7 +311,7 @@ const BOARDS = {
     },
   },
 
-  23: {
+  8: {
     title: 'Three-month pilot', h: 13,
     draw(r) {
       const xs = [-6.8, 0, 6.8];
@@ -651,7 +651,7 @@ export function createDiagrams3D({ scene, camera, miniature = false }) {
     const d = Math.min(0.1, Math.max(0, dt || 0));
     const group = active.group;
 
-    // glide to the anchor of the current stop (demos move between stops)
+    // glide to the anchor of the current stop (the board moves between stops)
     const glide = instant ? 1 : 1 - Math.exp(-d / 0.35);
     group.position.lerp(goalPosition, glide);
     group.quaternion.slerp(goalQuaternion, glide);

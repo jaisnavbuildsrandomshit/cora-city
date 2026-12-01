@@ -21,7 +21,7 @@ let text = null;              // billboard text (scenetext.js); optional
 let diagrams = null;          // 3D diagrams (diagrams3d.js); optional
 let glass = null;
 let traffic = null;
-let guideRobot = null;
+let products = null;          // 3D product display (cora-products.js); optional
 let slides = [];
 let stops = [];
 let current = -1;             // stop most recently requested
@@ -45,7 +45,7 @@ function fail(message, error) {
   try { diagrams?.dispose?.(); } catch (e) { console.error(e); }
   try { glass?.dispose(); } catch (e) { console.error(e); }
   try { traffic?.dispose(); } catch (e) { console.error(e); }
-  try { guideRobot?.dispose(); } catch (e) { console.error(e); }
+  try { products?.dispose(); } catch (e) { console.error(e); }
   try { world?.dispose?.(); } catch (e) { console.error(e); }
   canvas.hidden = true;
   const detail = error?.message ? ` (${String(error.message).replace(/\s+/g, ' ').slice(0, 200)})` : '';
@@ -108,9 +108,6 @@ function indexFromHash(hash) {
     i = find(`${slide}.${step}`);
     // A slide's first step may carry the bare slide id.
     if (i < 0 && step === 1) i = find(slide);
-    if (i < 0 && miniature && (slide === 's24' || slide === 's28')) {
-      i = stops.findLastIndex((s) => s.id.startsWith(`${slide}.`));
-    }
   } else {
     i = find(slide);
     if (i < 0) i = stops.findIndex((s) => String(s.id).toLowerCase().startsWith(`${slide}.`));
@@ -131,7 +128,7 @@ function writeHash(index, push) {
 // no hidden frame painted. Steps within one slide keep the card and change only the step block.
 // Shows the billboard and 3D diagram for a stop. Both are optional extras: a throw in either is
 // logged and switched off, so the deck stays navigable.
-function showScene(index, instant = false, snapLighting = false) {
+function showScene(index, snapLighting = false) {
   const stop = stops[index];
   const slideIndex = slides.findIndex((s) => s.n === stop.slide || s.id === stop.slide);
   const slide = slides[slideIndex];
@@ -142,12 +139,11 @@ function showScene(index, instant = false, snapLighting = false) {
   if (diagrams && slide) {
     try {
       const step = miniature ? stop.step : Math.max(0, text ? text.stepFor(index) : -1);
-      if (stop.robot) diagrams.show(null);
-      else diagrams.show(slide, step, diagramAnchor(index));
+      diagrams.show(slide, step, diagramAnchor(index));
     } catch (error) { console.error('3D diagrams failed; switching them off.', error); diagrams = null; }
   }
-  guideRobot?.show(stop.robot, instant, stop.duration);
-  if (glass && slide) glass.show(slide, stop, Boolean(diagrams?.has(slide.n)), slideIndex + 1);
+  products?.show(stop.products);
+  if (glass && slide) glass.show(slide, stop, Boolean(diagrams?.has(slide.n) || stop.products), slideIndex + 1);
 }
 
 // An authored stops[i].diagram wins. Otherwise the diagram stands beside the stop's billboard,
@@ -200,7 +196,7 @@ function travel(index, instant) {
   if (newSlide) ui.show(-1);
   ui.show(index);
   glass?.setFlyover(false);
-  showScene(index, instant);
+  showScene(index);
   flight.goTo(index, { instant });
 }
 function onGo(requested, opts) {
@@ -249,10 +245,10 @@ function frame(time) {
     text?.update(dt);
     diagrams?.update(dt);
     traffic?.update(dt, world.lighting?.night ?? 0);
-    guideRobot?.update(dt);
+    products?.update(dt, world.lighting?.night ?? 0);
     world.render(dt);
     diagrams?.updateTypography();
-    glass?.update(world.lighting?.night, guideRobot?.position);
+    glass?.update(world.lighting?.night);
   } catch (error) {
     fail('The 3D city stopped rendering.', error);
   }
@@ -311,15 +307,11 @@ async function start() {
   }
   const locations = await attempt('The presentation locations could not be loaded', async () => {
     if (!miniature) return (await loadJSON('../content/billboards.json')).billboards;
-    const [stations, { miniatureRoute, miniatureFlyover }, { withRobotExample }] = await Promise.all([
+    const [stations, { miniatureRoute, miniatureFlyover }] = await Promise.all([
       loadJSON('../content/miniature-stations.json'),
       import('./miniature-route.js'),
-      import('./miniature-robot-story.js'),
     ]);
     stops = miniatureRoute(stops, stations);
-    slides = withRobotExample(slides);
-    const orderedSlides = [...new Set(stops.map((stop) => stop.slide))];
-    slides = orderedSlides.map((number) => slides.find((slide) => slide.n === number));
     introWaypoints = miniatureFlyover;
     return stations;
   });
@@ -351,14 +343,16 @@ async function start() {
 
   await attempt('The 3D city could not be shown', async () => {
     if (miniature) {
-      const [{ createMiniatureGlass }, { createMiniatureTraffic }, { createGuideRobot }] = await Promise.all([
+      const [{ createMiniatureGlass }, { createMiniatureTraffic }] = await Promise.all([
         import('./miniature-glass.js'),
         import('./miniature-traffic.js'),
-        import('./miniature-guide-robot.js'),
       ]);
-      glass = createMiniatureGlass(world.camera, locations);
+      glass = createMiniatureGlass(world.camera, locations, { lastSlide: slides.at(-1).n });
       traffic = createMiniatureTraffic(world.scene);
-      guideRobot = createGuideRobot(world.scene, world.camera);
+      try {
+        const createCoraProducts = await loadModule('./cora-products.js', 'createCoraProducts');
+        products = createCoraProducts({ scene: world.scene, camera: world.camera });
+      } catch (error) { console.error('3D products unavailable.', error); products = null; }
     } else {
       try {
         const createSceneText = await loadModule('./scenetext.js', 'createSceneText');
@@ -385,13 +379,13 @@ async function start() {
     }
     else flight.goTo(index, { instant: true });
     flight.update(0);
-    showScene(index, true, true);
+    showScene(index, true);
     world.render(0);
     ui.setBusy(false);
     ui.show(index);
-    glass?.update(world.lighting?.night, guideRobot?.position);
+    glass?.update(world.lighting?.night);
     // Inspection hook for diagnosing the live scene; only with ?debug in the URL.
-    if (new URLSearchParams(location.search).has('debug')) window.__cora = { world, flight, text, diagrams, stops, slides };
+    if (new URLSearchParams(location.search).has('debug')) window.__cora = { world, flight, text, diagrams, products, stops, slides };
     ready = true;
     startLoop();
   });

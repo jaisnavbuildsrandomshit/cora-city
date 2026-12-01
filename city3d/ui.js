@@ -52,6 +52,15 @@ function creditLine(miniature) {
   return p;
 }
 
+// Plain-text sources for the whole deck; each slide's own sourceLabel is shown above them.
+const SOURCES = [
+  'Cora meeting minutes, 24 Nov 2026',
+  'Cora meeting agenda, 24 Nov 2026',
+  'Cora materials dossier',
+  'Cora project handoff notes (competitors, materials)',
+  'Cora investor pitch content (figures are assumptions)',
+];
+
 function referenceList(lines) {
   const list = el('ol', 'cityui-refs');
   for (const line of lines) {
@@ -95,8 +104,6 @@ export function createUI({ slides, stops, onGo, miniature = false, onFlyover = n
   }
   const firstStopOf = (slide) => info.findIndex((e) => e.slide === slide);
   const displayNumber = (slide) => miniature ? slides.indexOf(slide) + 1 : slide.n;
-
-  const sourcesSlide = slides.find((s) => s.n === 30) || slides[slides.length - 1];
 
   /* ---------- stylesheet ---------- */
 
@@ -256,7 +263,7 @@ export function createUI({ slides, stops, onGo, miniature = false, onFlyover = n
     if (miniature) url.searchParams.delete('city');
     else url.searchParams.set('city', 'miniature');
     cityLink.href = url.href;
-    indexDialog.body.replaceChildren(cityLink, list);
+    indexDialog.body.replaceChildren(...(miniature ? [] : [cityLink]), list);   // the Toronto route holds no Cora camera shots
     if (onFlyover) indexDialog.body.insertBefore(flyoverButton, list);
     if (onLighting) indexDialog.body.insertBefore(lightingButton, list);
     indexDialog.dialog.showModal();
@@ -282,7 +289,7 @@ export function createUI({ slides, stops, onGo, miniature = false, onFlyover = n
       el('p', 'cityui-eyebrow', `Slide ${displayNumber(slide)}`),
       el('p', 'cityui-source-label', slide.sourceLabel),
       el('h3', null, 'References'),
-      referenceList(sourcesSlide.body),
+      referenceList(SOURCES),
       creditLine(miniature),
     );
     sourcesDialog.dialog.showModal();

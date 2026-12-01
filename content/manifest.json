@@ -5,432 +5,146 @@
     "section": "Why Cora",
     "inverse": true,
     "title": "Cora: packaging grown from corn",
-    "subtitle": "Cora City · a startup pitch",
+    "subtitle": "Cora City: a startup pitch",
     "body": [
       "Corn-derived boxes, film and foam for food businesses.",
-      "Today: a 3-month Bengaluru pilot to test whether restaurants will reorder."
+      "Vision: sustainable packaging that costs nothing extra, for the planet or the business that chooses it.",
+      "Next: a 3-month Bengaluru pilot to test whether restaurants reorder."
     ],
-    "notes": "CEO. Open on the city. We are Cora: we make packaging for food businesses from corn instead of petroleum. The next step is a three-month pilot in Bengaluru to test whether restaurants reorder at a price that works for both sides. All figures in this deck are classroom planning assumptions unless stated otherwise, and no product performance is verified yet.",
-    "sourceLabel": "Cora meeting minutes, 24 Nov 2026; Cora investor pitch content"
+    "notes": "CEO. Welcome to Cora City. We make packaging for food businesses from corn instead of petroleum: boxes, film and foam. Our vision is sustainable packaging that costs nothing extra, for the planet or for the business that chooses it. That is a direction, not a claim that we have reached it. The next step is a three-month pilot in Bengaluru to see whether restaurants reorder. Before we start: every figure in this deck is a planning assumption unless I say otherwise, no product performance is verified yet, and the product visuals you will see are concept renders, not photos of tested products.",
+    "sourceLabel": "Cora meeting minutes, 24 Nov 2026; Cora investor pitch content",
+    "images": [
+      "assets/products/hero.jpg"
+    ],
+    "imageCaption": "Concept render, not a photo of a tested product"
   },
   {
     "n": 2,
     "id": "s02",
     "section": "Why Cora",
-    "title": "Why Cora exists",
+    "title": "The problem we solve",
     "body": [
-      "Vision: sustainable packaging that costs nothing extra, for the planet or the business that chooses it."
+      "Mission: replace petroleum-based boxes, film and foam with corn-derived ones.",
+      "Restaurants will not switch if packaging leaks, softens or costs much more.",
+      "Cost parity is the vision, not achieved; no performance is verified yet."
     ],
-    "notes": "CEO. The vision, in full: a world where sustainable packaging costs nothing extra, for the planet or the business that chooses it. It is a direction, not a claim that cost parity has been reached.",
-    "sourceLabel": "Cora project handoff notes; Cora resources"
+    "notes": "CEO. Our mission is to replace petroleum-based boxes, film and foam with corn-derived alternatives that meet the performance standards businesses already expect. The problem is that a restaurant will not switch if the packaging leaks, softens or costs much more. Our research says cost is the main barrier to adoption. The maker of an Indian corn-starch bag brand says so, and a Karnataka dairy cooperative piloted a corn-starch milk pouch at about a five percent cost premium in mid-2025. I want to be plain about status: cost parity is where we are heading, not something we have achieved, and we have not tested performance yet. The pilot is how we find out. Market-size figures vary too widely between reports for me to quote one. So, what do we actually make? Over to our CTO.",
+    "sourceLabel": "Cora project handoff notes; Cora meeting minutes, 24 Nov 2026"
   },
   {
     "n": 3,
     "id": "s03",
-    "section": "Why Cora",
-    "title": "Our mission",
+    "section": "The materials",
+    "title": "Three materials from corn",
     "body": [
-      "Replace petroleum-based boxes, film and foam with corn-derived alternatives.",
-      "Same performance standards businesses already expect."
+      "Boxes: thermoplastic starch (TPS). Film: PLA, chemically made from starch.",
+      "Foam: starch that pops like popcorn in a heated extruder.",
+      "All three start from corn starch, but they are not the same material."
     ],
-    "notes": "CEO. The mission: Cora replaces petroleum-based boxes, film and foam with corn-derived alternatives that meet the same performance standards businesses already expect, making the sustainable choice the practical one. Meeting that standard is what the pilot has to show; it is not yet verified.",
-    "sourceLabel": "Cora project handoff notes; Cora resources"
+    "images": [
+      "assets/products/box.jpg",
+      "assets/products/film.jpg",
+      "assets/products/foam.jpg"
+    ],
+    "imageCaption": "Concept render, not a photo of a tested product",
+    "notes": "CTO. All three lines start from corn, but they are not all the same thing, so please do not call them all corn plastic. Our boxes are thermoplastic starch, or TPS: starch plasticized with glycerol or sorbitol and kneaded under heat and shear, usually blended with PLA, PBAT or fibers. The upside is that it runs on standard extrusion and injection-molding lines. Our film is PLA, polylactic acid, which is chemically made from starch: starch becomes glucose, then lactic acid, then lactide, which is polymerized and pelletized. Our foam is expanded high-amylose starch. It works on the same physics as popcorn: at the die the water flashes to steam and puffs the starch. That extrusion is finicky and costs more than polystyrene foam. The pictures are concept renders.",
+    "sourceLabel": "Cora project handoff notes; Cora materials dossier"
   },
   {
     "n": 4,
     "id": "s04",
-    "section": "Why Cora",
-    "title": "The problem: cost and performance",
+    "section": "The materials",
+    "title": "Limits and food-safe fit",
     "body": [
-      "A restaurant will not switch if packaging leaks, softens or costs much more.",
-      "Research names cost as the main barrier to adoption."
+      "Standard PLA softens at about 55–60°C. CPLA reaches about 85°C but is only a candidate.",
+      "Boxes for dry food; foam for dry protective packing only. Foam dissolves in water.",
+      "Hot-food and leak tests are due 10 Dec 2026; nothing is verified yet."
     ],
-    "notes": "CEO. The buyer problem. Research in our handoff notes: the maker of an Indian corn-starch bag brand says cost is the main barrier to adoption, and a Karnataka dairy cooperative piloted a corn-starch milk pouch at about a 5% cost premium (mid-2025). Market-size figures vary too widely between reports to quote one.",
-    "sourceLabel": "Cora project handoff notes"
+    "images": [
+      "assets/products/cpla-tub.jpg",
+      "assets/products/box.jpg"
+    ],
+    "imageCaption": "Concept render, not a photo of a tested product",
+    "notes": "CTO. Every material has a limit, and the limits decide which product goes with which job. Starch boxes absorb moisture and turn brittle with age, so they suit dry food. Standard PLA softens at about 55 to 60 degrees Celsius, so hot food is where it fails. CPLA is a higher-heat version at about 85 degrees, so it is our candidate for hot food, but only a candidate. Foam dissolves in water, so it is for dry protective packing and never for wet food. These are material properties from our research, not test results on our own products. My action item from the 24 November meeting is to run hot-food and leak tests on CPLA containers and starch boxes by 10 December 2026. Until those pass, we only list food-safe lines.",
+    "sourceLabel": "Cora meeting minutes, 24 Nov 2026; Cora project handoff notes"
   },
   {
     "n": 5,
     "id": "s05",
-    "section": "Why Cora",
-    "title": "Parity is the vision, not a claim",
+    "section": "Market and buyers",
+    "title": "Who buys first",
     "body": [
-      "Cost parity is where we are heading, not something achieved.",
-      "No product performance is verified yet; the pilot is how we find out."
+      "Cloud kitchens and restaurants buy packaging in bulk (hypotheses, not interview results).",
+      "Global: Novamont, BASF, Corbion, NatureWorks (PLA).",
+      "India: corn-starch bag makers; PLA packaging converters look thin (not yet verified)."
     ],
-    "notes": "CEO. Be plain about status. We have not shown cost parity or tested performance. The pilot measures how close we are. Handoff to the CTO: so what do we actually make? Next stop: the materials.",
-    "sourceLabel": "Cora investor pitch content; Cora meeting minutes, 24 Nov 2026"
+    "notes": "CMO. We start with food businesses because they buy packaging in bulk through one channel, so one listing can reach many of them. Our two buyer profiles are working hypotheses, not interview results. A cloud kitchen operations manager buys containers for repeated delivery orders and switches if trays survive delivery, stack well and arrive on time. A restaurant purchasing lead buys takeaway boxes by the case and switches if the case price is predictable and staff need no retraining. In the pilot we will ask about price per unit, which foods cause leaks, minimum order size and reasons to reorder. On competitors: globally there are starch and bioplastics players such as Novamont, Toray, BASF, Biome Bioplastics, Corbion and Plantic, and PLA producers such as NatureWorks, TotalEnergies Corbion and LG Chem. In India our research lists corn-starch bag makers and a dairy cooperative milk-pouch pilot, and Indian PLA packaging converters look thin, which may be a positioning gap. That impression is not yet verified.",
+    "sourceLabel": "Cora investor pitch content; Cora project handoff notes"
   },
   {
     "n": 6,
     "id": "s06",
-    "section": "The materials",
-    "title": "Three products, one starting point",
+    "section": "Market and buyers",
+    "title": "Zomato Hyperpure: proposed sales channel",
     "body": [
-      "Corn starch is the shared raw material.",
-      "Boxes, film and foam each use a different technology."
+      "Hyperpure is where Bengaluru restaurants already buy supplies.",
+      "Cora is applying to list as a seller; nothing is confirmed.",
+      "Compost claims will read \"industrial composting only\"."
     ],
-    "notes": "CTO. All three lines start from corn, but they are not all the same thing. Boxes and foam are physically modified starch. Film is chemically transformed starch. Do not call all three \"corn plastic\".",
-    "sourceLabel": "Cora project handoff notes"
+    "notes": "CMO. Our proposed sales channel is Zomato Hyperpure. The 24 November meeting decided to apply to list on Hyperpure as a packaging seller. I want to be clear that it is an application: no listing or partnership is confirmed, and the CEO's action item, to contact the seller team and confirm listing terms, is due 1 December 2026. Decision four from the meeting is that every compostability claim will state industrial composting only, because PLA needs industrial composting, not backyard compost or landfill. The proposed Cora Green Kitchen badge is a marketing badge, not a certification.",
+    "sourceLabel": "Cora meeting minutes, 24 Nov 2026"
   },
   {
     "n": 7,
     "id": "s07",
-    "section": "The materials",
-    "title": "Boxes: thermoplastic starch",
-    "body": [
-      "Starch is plasticized with glycerol or sorbitol, then kneaded under heat and shear.",
-      "Runs on standard extrusion and injection-molding lines."
-    ],
-    "notes": "CTO. Boxes use thermoplastic starch (TPS), usually blended with PLA, PBAT or fibers. The upside is that it runs on standard plastics equipment. The limits come next.",
-    "sourceLabel": "Cora project handoff notes"
-  },
-  {
-    "n": 8,
-    "id": "s08",
-    "section": "The materials",
-    "title": "Film: PLA, chemically made from starch",
-    "body": [
-      "Starch becomes glucose, then lactic acid, then lactide.",
-      "Ring-opening polymerization makes PLA, which is pelletized for film."
-    ],
-    "notes": "CTO. Film is PLA (polylactic acid), not raw starch. Starch is converted to glucose and fermented to lactic acid, which is oligomerized, turned into lactide and polymerized (tin catalyst, roughly 100 to 240°C) and pelletized.",
-    "sourceLabel": "Cora project handoff notes"
-  },
-  {
-    "n": 9,
-    "id": "s09",
-    "section": "The materials",
-    "title": "Foam: starch that pops like popcorn",
-    "body": [
-      "Starch and water go through a heated extruder.",
-      "At the die the water flashes to steam and expands the starch."
-    ],
-    "notes": "CTO. Expanded high-amylose starch foam works on the same physics as popcorn: the pressure drop at the die turns the water to steam and puffs the starch. Extrusion is finicky and more expensive than polystyrene foam.",
-    "sourceLabel": "Cora project handoff notes"
-  },
-  {
-    "n": 10,
-    "id": "s10",
-    "section": "The materials",
-    "title": "Every material has a limit",
-    "body": [
-      "Boxes: absorb moisture and turn brittle with age.",
-      "Film: softens at about 55–60°C; needs industrial composting.",
-      "Foam: dissolves in water."
-    ],
-    "notes": "CTO. TPS alone is weak and heat-sensitive, absorbs moisture and becomes brittle as it ages. Standard PLA softens at about 55 to 60°C, is a poor moisture and gas barrier, is brittle, and needs industrial composting. Foam dissolves in water, so humidity or rain can ruin a shipment. These limits decide which product goes with which job.",
-    "sourceLabel": "Cora project handoff notes"
-  },
-  {
-    "n": 11,
-    "id": "s11",
-    "section": "Food-safe fit",
-    "title": "Match the product to the job",
-    "body": [
-      "Boxes: dry food.",
-      "Foam: dry protective packing only.",
-      "Film: suitable uses only, within PLA heat limits."
-    ],
-    "notes": "CTO. Only food-safe lines are listed: boxes for dry food, CPLA for hot food after testing, foam for protective packing only. This is the meeting decision of 24 November 2026.",
-    "sourceLabel": "Cora meeting minutes, 24 Nov 2026"
-  },
-  {
-    "n": 12,
-    "id": "s12",
-    "section": "Food-safe fit",
-    "title": "Heat sets the limit",
-    "body": [
-      "Standard PLA softens at about 55–60°C.",
-      "CPLA reaches about 85°C."
-    ],
-    "notes": "CTO. Hot food is where standard PLA fails. CPLA is a higher-heat version at about 85°C. These are material properties from our research, not test results on our own products.",
-    "sourceLabel": "Cora meeting minutes, 24 Nov 2026; Cora project handoff notes"
-  },
-  {
-    "n": 13,
-    "id": "s13",
-    "section": "Food-safe fit",
-    "title": "Hot food: CPLA is a candidate",
-    "body": [
-      "CPLA is the pilot candidate for hot food.",
-      "Hot-food and leak tests are due 10 Dec 2026; nothing is verified yet."
-    ],
-    "notes": "CTO. The CTO action item from the meeting is to run hot-food and leak tests on CPLA containers and starch boxes by 10 December 2026. Until those pass, CPLA is a candidate, subject to heat, leak and food-contact testing.",
-    "sourceLabel": "Cora meeting minutes, 24 Nov 2026"
-  },
-  {
-    "n": 14,
-    "id": "s14",
-    "section": "Food-safe fit",
-    "title": "Wet food rules out foam",
-    "body": [
-      "Foam dissolves in water, so it never goes near wet food.",
-      "Starch boxes absorb moisture: not for wet or hot food on their own."
-    ],
-    "notes": "CTO. Moisture is the second limit. Foam is for dry protective packing. Starch boxes suit dry food. Wet or hot food needs a different line, which is why we are testing CPLA.",
-    "sourceLabel": "Cora project handoff notes"
-  },
-  {
-    "n": 15,
-    "id": "s15",
-    "section": "Food-safe fit",
-    "title": "Compost claims say industrial only",
-    "body": [
-      "PLA needs industrial composting, not backyard compost or landfill.",
-      "Every claim will read \"industrial composting only\"."
-    ],
-    "notes": "CMO. Decision 4 of the 24 November meeting: all compostability claims will state \"industrial composting only\". The proposed Cora Green Kitchen badge is a marketing badge, not a certification.",
-    "sourceLabel": "Cora meeting minutes, 24 Nov 2026; Cora project handoff notes"
-  },
-  {
-    "n": 16,
-    "id": "s16",
-    "section": "Market and buyers",
-    "title": "Who buys first: food businesses",
-    "body": [
-      "Restaurants and cloud kitchens already buy packaging in bulk.",
-      "One sales channel can reach many of them."
-    ],
-    "notes": "CMO. Why restaurants first: they buy packaging in bulk through one channel, so one listing reaches many buyers. The buyer profiles in the next two slides are working hypotheses, not interview results.",
-    "sourceLabel": "Cora investor pitch content; Cora meeting minutes, 24 Nov 2026"
-  },
-  {
-    "n": 17,
-    "id": "s17",
-    "section": "Market and buyers",
-    "title": "Cloud kitchens: delivery-heavy",
-    "body": [
-      "Hypothesis: an operations manager buys containers for repeated delivery orders.",
-      "Switches if trays survive delivery, stack well and arrive on time."
-    ],
-    "notes": "CMO. This is a persona hypothesis. Buyer interviews are still to be done. In the pilot we will ask about current price per unit, which foods cause leaks, minimum order size and reasons to reorder.",
-    "sourceLabel": "Cora investor pitch content"
-  },
-  {
-    "n": 18,
-    "id": "s18",
-    "section": "Market and buyers",
-    "title": "Restaurants: predictable case price",
-    "body": [
-      "Hypothesis: a purchasing lead buys takeaway boxes by the case.",
-      "Switches if case price is predictable and staff need no retraining."
-    ],
-    "notes": "CMO. Also a persona hypothesis, not an interview result. The research supports cost as the main barrier; the details of what each buyer will accept need confirming in the pilot.",
-    "sourceLabel": "Cora investor pitch content"
-  },
-  {
-    "n": 19,
-    "id": "s19",
-    "section": "Market and buyers",
-    "title": "Competitors: global and Indian",
-    "body": [
-      "Global: Novamont, BASF, Corbion, NatureWorks (PLA).",
-      "India: corn-starch bag makers; PLA packaging converters look thin."
-    ],
-    "notes": "CMO. Global starch and bioplastics players include Novamont, Toray, BASF, Biome Bioplastics, Corbion and Plantic; PLA producers include NatureWorks, TotalEnergies Corbion and LG Chem. In India, our research lists corn-starch bag makers (Packman Packaging, Ecogem Bio-Tech, LaFabrica Craft) and a dairy cooperative milk-pouch pilot, and Indian PLA packaging converters look thin, which may be a positioning gap. That impression is not yet verified. China dominates volume and OEM supply.",
-    "sourceLabel": "Cora project handoff notes"
-  },
-  {
-    "n": 20,
-    "id": "s20",
-    "section": "Market and buyers",
-    "title": "Zomato Hyperpure: our proposed sales channel",
-    "body": [
-      "Hyperpure is where Bengaluru restaurants already buy supplies.",
-      "Cora is applying to list as a seller; nothing is confirmed."
-    ],
-    "notes": "CMO. Status: the 24 November meeting decided to apply to list on Zomato Hyperpure as a packaging seller. The CEO action item, to contact the seller team and confirm listing terms, is due 1 December 2026. No listing or partnership is confirmed.",
-    "sourceLabel": "Cora meeting minutes, 24 Nov 2026"
-  },
-  {
-    "n": 21,
-    "id": "s21",
-    "section": "Pricing and pilot",
-    "title": "Price must carry the platform margin",
-    "body": [
-      "The platform margin has to be built into the price.",
-      "Bulk orders help close the gap with plastic."
-    ],
-    "notes": "CFO. From the meeting minutes: platform margin must be built into price, and bulk orders help close the price gap with plastic. The first step is a single-city pilot.",
-    "sourceLabel": "Cora meeting minutes, 24 Nov 2026"
-  },
-  {
-    "n": 22,
-    "id": "s22",
     "section": "Pricing and pilot",
     "title": "A sample order (assumptions)",
     "body": [
       "₹6,000 order: ₹3,700 product, ₹600 platform fee (10%), ₹500 fulfilment.",
-      "Leaves ₹1,200 contribution, 20% (all assumptions)."
+      "Leaves ₹1,200 contribution, 20% (all assumptions).",
+      "Platform margin must be built into the price."
     ],
-    "notes": "CFO. All figures are classroom planning assumptions, including the 10% platform fee, which stays an assumption until Hyperpure confirms terms. Fixed costs of ₹75,000 a month at ₹1,200 per order need about 63 orders a month, roughly 32 active buyers ordering twice a month. If the platform charged 15%, contribution would fall to ₹900 (15%) and miss the 20% gate.",
-    "sourceLabel": "Cora investor pitch content"
+    "notes": "CFO. Here is one sample order, and every figure is a classroom planning assumption, including the ten percent platform fee, which stays an assumption until Hyperpure confirms terms. On a six thousand rupee order, thirty-seven hundred is product cost, six hundred is the platform fee and five hundred is fulfilment. That leaves twelve hundred rupees of contribution, or twenty percent. The platform margin has to be built into our price, and bulk orders help close the gap with plastic. Fixed costs of seventy-five thousand rupees a month at twelve hundred per order need about 63 orders a month, roughly 32 active buyers ordering twice a month. If the platform charged fifteen percent, contribution would fall to nine hundred, which is fifteen percent, and miss our twenty percent gate.",
+    "sourceLabel": "Cora investor pitch content; Cora meeting minutes, 24 Nov 2026"
   },
   {
-    "n": 23,
-    "id": "s23",
+    "n": 8,
+    "id": "s08",
     "section": "Pricing and pilot",
     "title": "Three months in Bengaluru",
     "body": [
       "Month 1: tests, seller approval, about 10 trial restaurants (assumption).",
-      "Month 2: bulk orders, support, track reorders.",
-      "Month 3: decide to expand, revise or stop."
+      "Month 2: bulk orders, support, track reorders. Month 3: decide to expand, revise or stop.",
+      "Go gates (assumptions): 50% or more reorder, under 2% complaints, 20% or more contribution."
     ],
-    "notes": "COO. The pilot plan. The ten trial restaurants are an assumption. Three months is long enough for repeat orders and short enough to limit spend. Next: how operations and customer service make it work.",
+    "notes": "COO. This is the pilot plan. In month one we run the tests, get seller approval and sign up about ten trial restaurants, and ten is an assumption. In month two we ship bulk orders, support the buyers and track reorders. In month three we decide whether to expand, revise or stop. Three months is long enough to see repeat orders and short enough to limit spend. Our go gates are planning assumptions: fifty percent or more of trial buyers reorder, complaints on fewer than two percent of orders, and a contribution margin of twenty percent or more. If one gate misses, we diagnose and rerun before expanding beyond Bengaluru, and there is no nationwide launch before the pilot finishes.",
     "sourceLabel": "Cora meeting minutes, 24 Nov 2026; Cora investor pitch content"
   },
   {
-    "n": 24,
-    "id": "s24",
+    "n": 9,
+    "id": "s09",
     "section": "Operations and next steps",
-    "title": "Example: a restaurant orders through Hyperpure",
-    "subtitle": "Illustrative city example",
+    "title": "Operations and customer service",
     "body": [
-      "An illustrative example of how one order could flow."
-    ],
-    "notes": "Illustrative example only: there is no live listing, order or test result. A restaurant orders packaging; the robot picks the product that fits each food. Dry snacks fit a starch box. Hot curry would need CPLA, which is only a candidate until the hot-food and leak tests pass.",
-    "steps": [
-      {
-        "label": "Restaurant places an order",
-        "caption": "A restaurant orders packaging through Hyperpure."
-      },
-      {
-        "label": "Dry snacks",
-        "caption": "The robot matches dry snacks to a starch box."
-      },
-      {
-        "label": "Hot curry",
-        "caption": "For hot curry, CPLA is only a candidate pending tests."
-      },
-      {
-        "label": "Foam stays dry",
-        "caption": "Foam is for dry protective packing only."
-      },
-      {
-        "label": "Order is confirmed",
-        "caption": "The snack boxes go ahead."
-      },
-      {
-        "label": "Curry line is held",
-        "caption": "The curry line waits until the tests pass."
-      },
-      {
-        "label": "Illustrative only",
-        "caption": "This is an example, not a live listing."
-      }
-    ],
-    "sourceLabel": "Cora meeting minutes, 24 Nov 2026"
-  },
-  {
-    "n": 25,
-    "id": "s25",
-    "section": "Operations and next steps",
-    "title": "Operations: bulk, dry and cool",
-    "body": [
-      "Bulk shipments to the platform.",
-      "Dry, cool storage rules for PLA."
-    ],
-    "notes": "COO. Operations from the minutes: bulk shipments to the platform and dry, cool storage rules for PLA. Storage rules are to be agreed with the warehouse team, due 12 December 2026.",
-    "sourceLabel": "Cora meeting minutes, 24 Nov 2026"
-  },
-  {
-    "n": 26,
-    "id": "s26",
-    "section": "Operations and next steps",
-    "title": "Customer service: guide and 24-hour reply",
-    "body": [
+      "Bulk shipments to the platform; PLA stored dry and cool.",
       "A usage guide on every listing.",
       "Complaints answered within 24 hours."
     ],
-    "notes": "COO. The usage guide tells buyers which product suits which food and what the limits are. Complaints are answered within 24 hours. The usage guides and the complaints process are COO action items due 12 December 2026.",
+    "notes": "COO. Operations are simple on paper. We ship in bulk to the platform, and PLA needs dry, cool storage, which I will agree with the warehouse team by 12 December 2026. Every listing carries a usage guide that tells buyers which product suits which food and what its limits are. If a buyer has a complaint, we answer within 24 hours. The usage guides and the complaints process are also my action items, due 12 December 2026. Reorders are what the pilot is designed to measure, so the service has to be good enough to earn them.",
     "sourceLabel": "Cora meeting minutes, 24 Nov 2026"
   },
   {
-    "n": 27,
-    "id": "s27",
-    "section": "Operations and next steps",
-    "title": "Pilot gates decide what comes next",
-    "body": [
-      "Go gates (assumptions): 50% or more of trial buyers reorder.",
-      "Complaints on fewer than 2% of orders; contribution margin of 20% or more."
-    ],
-    "notes": "COO. If one gate misses, we diagnose and rerun before expanding beyond Bengaluru. The gate values are planning assumptions. The pilot runs for three months before any nationwide launch.",
-    "sourceLabel": "Cora meeting minutes, 24 Nov 2026; Cora investor pitch content"
-  },
-  {
-    "n": 28,
-    "id": "s28",
-    "section": "Operations and next steps",
-    "title": "Example: the order arrives at Parkside",
-    "subtitle": "Illustrative city example",
-    "body": [
-      "An illustrative example of one delivery."
-    ],
-    "notes": "Illustrative example only: no live order or result. The delivery reaches the restaurant at Parkside and the order is checked against the food-safe line, the compost wording and the usage guide. Reorders are what the pilot measures.",
-    "steps": [
-      {
-        "label": "Delivery arrives",
-        "caption": "The delivery reaches the restaurant at Parkside."
-      },
-      {
-        "label": "Dry and cool",
-        "caption": "The order was stored dry and cool."
-      },
-      {
-        "label": "Check the line",
-        "caption": "Only food-safe lines are in the order."
-      },
-      {
-        "label": "Check the label",
-        "caption": "The label says \"industrial composting only\"."
-      },
-      {
-        "label": "Usage guide",
-        "caption": "The listing carries a usage guide."
-      },
-      {
-        "label": "Reorder",
-        "caption": "The restaurant can reorder."
-      },
-      {
-        "label": "Complaints",
-        "caption": "Complaints are answered within 24 hours."
-      },
-      {
-        "label": "Illustrative only",
-        "caption": "This is an example, not a live order."
-      }
-    ],
-    "sourceLabel": "Cora meeting minutes, 24 Nov 2026"
-  },
-  {
-    "n": 29,
-    "id": "s29",
-    "section": "Operations and next steps",
-    "title": "Decisions and next steps",
-    "body": [
-      "Decided on 24 Nov: apply to list on Hyperpure; 3-month Bengaluru pilot; food-safe lines only; \"industrial composting only\".",
-      "Actions due in Dec 2026: terms (CEO), tests (CTO), badge (CMO), pricing (CFO), storage and guides (COO)."
-    ],
-    "notes": "CEO. The four decisions from the 24 November meeting, and the five action items with owners: Hyperpure terms by 1 December (CEO); hot-food and leak tests by 10 December (CTO); Cora Green Kitchen badge and launch offer by 10 December (CMO); platform pricing and pilot budget by 8 December (CFO); storage rules, listing guides and a complaints process by 12 December (COO). Next meeting: review pilot results, date to be confirmed. Handoff: to make it concrete, follow one illustrative order through the city.",
-    "sourceLabel": "Cora meeting minutes, 24 Nov 2026"
-  },
-  {
-    "n": 30,
-    "id": "s30",
+    "n": 10,
+    "id": "s10",
     "section": "Operations and next steps",
     "inverse": true,
-    "title": "Sources",
-    "subtitle": "Where the facts come from",
+    "title": "Decisions and next steps",
+    "subtitle": "Decided on 24 Nov 2026",
     "body": [
-      "Cora meeting minutes, 24 Nov 2026",
-      "Cora meeting agenda, 24 Nov 2026",
-      "Cora materials dossier",
-      "Cora project handoff notes (competitors, materials)",
-      "Cora investor pitch content (figures are assumptions)",
-      "Research behind the handoff: patent records, PLA history"
+      "Decided: apply to list on Hyperpure; 3-month Bengaluru pilot; food-safe lines only; \"industrial composting only\".",
+      "Due: Hyperpure terms 1 Dec (CEO); pricing and budget 8 Dec (CFO); tests and badge 10 Dec (CTO, CMO); storage and guides 12 Dec (COO)."
     ],
-    "notes": "Name the sources. Every claim in this deck comes from the Cora meeting minutes and agenda, the handoff notes, the materials dossier and the investor pitch content. Figures marked as assumptions are classroom planning inputs, not measured results.",
-    "sourceLabel": "Sources"
+    "notes": "CEO. To close, the four decisions from the 24 November meeting: we apply to list on Hyperpure, we run a three-month Bengaluru pilot, we list food-safe lines only, and every compost claim says industrial composting only. Five action items, each with an owner: Hyperpure terms by 1 December, which is mine; platform pricing and the pilot budget by 8 December, from our CFO; hot-food and leak tests by 10 December, from our CTO; the Cora Green Kitchen badge and launch offer, also by 10 December, from our CMO; and storage rules, listing guides and a complaints process by 12 December, from our COO. The next meeting reviews pilot results, date to be confirmed. Sources, all plain text: the Cora meeting minutes and agenda of 24 November 2026, the Cora materials dossier, the project handoff notes and the investor pitch content. Figures marked as assumptions are planning inputs, not measured results. The Sources button lists them.",
+    "sourceLabel": "Cora meeting minutes, 24 Nov 2026"
   }
 ]
