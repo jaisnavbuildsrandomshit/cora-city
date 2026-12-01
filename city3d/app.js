@@ -13,6 +13,22 @@ const canvas = document.getElementById('city');
 const miniature = new URLSearchParams(location.search).get('city') === 'miniature';
 const FLYOVER_DURATION = 15;
 let introWaypoints = null;
+// 'armed': camera holds at the flyover's first waypoint until Next; 'playing': flyover running.
+let introState = 'done';
+let introHint = null;
+function setIntroState(state) {
+  introState = state;
+  if (state === 'armed' && !introHint) {
+    introHint = document.createElement('div');
+    introHint.textContent = 'Press → to begin';
+    introHint.setAttribute('aria-hidden', 'true');
+    introHint.style.cssText = 'position:fixed;left:50%;bottom:92px;transform:translateX(-50%);padding:6px 14px;'
+      + 'border-radius:999px;background:rgba(20,30,25,.45);color:#fff;font:500 14px/1.2 system-ui,sans-serif;'
+      + 'letter-spacing:.04em;pointer-events:none;z-index:20;opacity:.85';
+    document.body.append(introHint);
+  }
+  if (introHint) introHint.hidden = state !== 'armed';
+}
 
 let world = null;
 let flight = null;
@@ -191,6 +207,7 @@ function diagramAnchor(index) {
 // show() on a visible card waits 160 ms. Hiding and showing in the same task swaps the text with
 // no hidden frame painted. Steps within one slide keep the card and change only the step block.
 function travel(index, instant) {
+  setIntroState('done');
   const newSlide = stops[current].slide !== stops[index].slide;
   current = index;
   if (newSlide) ui.show(-1);
@@ -203,6 +220,17 @@ function onGo(requested, opts) {
   if (!ready) return;
   try {
     const index = clampIndex(requested);
+    if (introState === 'armed' && index === 1 && current === 0) {
+      setIntroState('playing');    // first Next: release the held flyover
+      return;
+    }
+    if (introState === 'playing' && index === 1 && current === 0) {
+      setIntroState('done');       // Next during the flyover: skip to slide 1's rest shot
+      flight.goTo(0, { instant: true });
+      glass?.setFlyover(false);
+      ui.show(0);
+      return;
+    }
     if (index === current) {
       ui.show(index);              // restores the card if the UI dropped it for this request
       return;
@@ -217,8 +245,11 @@ function onGo(requested, opts) {
 function replayFlyover() {
   if (!ready || !introWaypoints) return;
   onGo(0, { instant: true });
+  ui.show(0);
   glass?.setFlyover(true);
   flight.playIntro(introWaypoints, FLYOVER_DURATION);
+  flight.update(0);
+  setIntroState('armed');
 }
 
 // The one handler for popstate and hashchange. Both may fire for a single Back press;
@@ -242,7 +273,7 @@ function frame(time) {
   const dt = lastTime < 0 ? 0 : Math.min(MAX_DT, Math.max(0, (time - lastTime) / 1000));
   lastTime = time;
   try {
-    flight.update(dt);
+    if (introState !== 'armed') flight.update(dt);
     text?.update(dt);
     diagrams?.update(dt);
     traffic?.update(dt, world.lighting?.night ?? 0);
@@ -368,6 +399,7 @@ async function start() {
 
     flight.onArrive?.(() => {
       glass?.setFlyover(false);
+      if (introState === 'playing') setIntroState('done');
       writeHash(current, false);
     });
     world.resize(window.innerWidth, window.innerHeight);
@@ -377,6 +409,7 @@ async function start() {
     if (flyIn) {
       glass?.setFlyover(true);
       flight.playIntro(introWaypoints, FLYOVER_DURATION);
+      setIntroState('armed');
     }
     else flight.goTo(index, { instant: true });
     flight.update(0);
