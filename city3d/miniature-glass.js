@@ -42,7 +42,12 @@ export function createMiniatureGlass(camera, stations, { lastSlide = 10 } = {}) 
     kicker.textContent = `${String(chapterNumber).padStart(2, '0')} · ${slide.section}`;
     title.textContent = slide.title;
     card.classList.toggle('cityglass-wide', !hasVisual);
-    copy.replaceChildren(...slide.body.map((line) => make('p', '', line)));
+    copy.replaceChildren(...slide.body.map((line, i) => {
+      const para = make('p', '', line);
+      if (slide.n === 1 && i === 0) para.className = 'cityglass-tagline';
+      if (slide.n === lastSlide && i === slide.body.length - 1) para.className = 'cityglass-closing';
+      return para;
+    }));
     // Product images are optional: one that fails to load is dropped, and the strip hides itself
     // when none remain.
     const hideIfEmpty = () => { shots.hidden = !shotRow.children.length; };
