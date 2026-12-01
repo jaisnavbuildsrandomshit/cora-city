@@ -10,6 +10,8 @@ const POP_DELAY = 0.45;     // seconds after the stop is shown before the displa
 const POP_TIME = 0.7;
 const ACCENT = 0x9ae27a;
 
+const SLIDE_ITEMS = { 1: ['box'], 4: ['box', 'film', 'foam', 'cpla'], 6: ['stack'] };
+
 export const PRODUCT_KINDS = ['box', 'cpla', 'film', 'foam', 'stack'];
 
 const smoothOut = (t) => 1 - (1 - t) ** 3;
@@ -280,8 +282,12 @@ export function createCoraProducts({ scene }) {
   }
 
   // display: { items, position, scale, right } from miniature-route.js, or null to hide.
-  function show(display) {
-    shown = display ?? null;
+  function show(display, slide) {
+    // Which products stand on which slide of the investor pitch (slides 3 and the rest: none).
+    const wanted = slide === undefined ? display?.items : SLIDE_ITEMS[slide];
+    shown = display && wanted
+      ? { ...display, items: wanted, scale: display.scale * Math.min(1, Math.max(0.6, display.items.length / wanted.length)) }
+      : null;
     age = 0;
     for (const { holder } of items.values()) holder.visible = false;
     if (!shown) {

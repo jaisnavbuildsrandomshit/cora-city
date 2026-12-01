@@ -246,72 +246,59 @@ function labelCentre(l, w) {
 // Panel coordinates: x -10..10, y -h/2..h/2. The title sits in the top 1.7 units.
 
 const BOARDS = {
+  // Slide 3: organisation chart
   3: {
-    title: 'Corn to three materials', h: 13,
+    title: 'Organisation chart', h: 13,
     draw(r) {
-      r.label('corn', -9.5, 0, E, { align: 'left' });
-      r.link(-3.7, 0, 0.2, 0, W, { delay: 0.5, thick: 0.22 });
-      r.link(0.2, -3.2, 0.2, 3.2, W, { delay: 0.9, dur: 0.5, thick: 0.22 });
-      [['box', 3.2], ['film', 0], ['foam', -3.2]].forEach(([name, y], i) => {
-        r.arrow([[0.2, y], [3.6, y]], W, { delay: 1.3 + i * 0.3 });
-        r.label(name, 4.0, y, W, { align: 'left', size: 0.8, delay: 1.9 + i * 0.3 });
+      const xs = [-7.4, -2.5, 2.5, 7.4];
+      r.label('CEO', 0, 2.6, E, { size: 0.9 });
+      r.link(0, 1.7, 0, 0.5, W, { delay: 0.4, dur: 0.3, thick: 0.2 });
+      r.link(xs[0], 0.5, xs[3], 0.5, W, { delay: 0.7, dur: 0.6, thick: 0.2 });
+      ['CTO', 'CMO', 'CFO', 'COO'].forEach((role, i) => {
+        const d = 1.2 + i * 0.25;
+        r.link(xs[i], 0.5, xs[i], -0.6, W, { delay: d, dur: 0.25, thick: 0.2 });
+        r.label(role, xs[i], -1.9, W, { size: 0.9, delay: d + 0.2 });
       });
-      r.pulse([[-3.7, 0], [0.2, 0], [0.2, 3.2], [3.6, 3.2]], E, { delay: 3.0 });
-      r.pulse([[-3.7, 0], [0.2, 0], [3.6, 0]], E, { delay: 3.4 });
-      r.pulse([[-3.7, 0], [0.2, 0], [0.2, -3.2], [3.6, -3.2]], E, { delay: 3.8 });
     },
   },
 
+  // Slide 4: corn to three materials, plus the tub still in testing
   4: {
-    title: 'Heat limits', h: 13,
+    title: 'Corn to our products', h: 13,
     draw(r) {
-      r.label('PLA', -9.5, 1.9, W, { align: 'left' });
-      r.label('CPLA', -9.5, -2.3, E, { align: 'left', delay: 0.3 });
-      r.link(-3.4, 1.9, 1.7, 1.9, M, { delay: 0.6, dur: 0.8, thick: 1.4 });
-      r.link(-3.4, -2.3, 4.2, -2.3, E, { delay: 1.1, dur: 1.0, thick: 1.4 });
-      r.label('55–60°C', 2.4, 1.9, W, { align: 'left', size: 0.75, delay: 1.5 });
-      r.label('~85°C', 4.9, -2.3, E, { align: 'left', size: 0.75, delay: 2.1 });
+      const ys = [3.4, 1.1, -1.2, -3.5];
+      r.label('corn', -9.5, 0, E, { align: 'left', size: 0.9 });
+      r.link(-4.2, 0, 0.2, 0, W, { delay: 0.5, thick: 0.22 });
+      r.link(0.2, ys[3], 0.2, ys[0], W, { delay: 0.9, dur: 0.5, thick: 0.22 });
+      [['box', ys[0], W], ['film', ys[1], W], ['foam', ys[2], W], ['CPLA tub?', ys[3], M]].forEach(([name, y, c], i) => {
+        r.arrow([[0.2, y], [3.2, y]], c, { delay: 1.3 + i * 0.3 });
+        r.label(name, 3.5, y, c, { align: 'left', size: 0.6, delay: 1.9 + i * 0.3 });
+      });
+      r.pulse([[-4.2, 0], [0.2, 0], [0.2, ys[0]], [3.2, ys[0]]], E, { delay: 3.2 });
+      r.pulse([[-4.2, 0], [0.2, 0], [0.2, ys[1]], [3.2, ys[1]]], E, { delay: 3.6 });
+      r.pulse([[-4.2, 0], [0.2, 0], [0.2, ys[2]], [3.2, ys[2]]], E, { delay: 4.0 });
     },
   },
 
+  // Slide 6: channel
   6: {
-    title: 'Sales channel', h: 13,
+    title: 'Proposed sales channel', h: 13,
     draw(r) {
       const ys = [3.2, -0.4, -4.0];
-      ['Cora', 'Hyperpure', 'Restaurants'].forEach((name, i) => {
+      ['Cora', 'Hyperpure?', 'Restaurants'].forEach((name, i) => {
         r.label(name, -9.5, ys[i], i === 0 ? E : W, { align: 'left', delay: i * 0.7 });
       });
       r.arrow([[-7.2, 1.95], [-7.2, 0.85]], W, { delay: 0.5, dur: 0.3 });
       r.arrow([[-7.2, -1.65], [-7.2, -2.75]], W, { delay: 1.2, dur: 0.3 });
-      r.box(7.4, ys[0], 2.6, 2.2, E, { depth: 1.2, delay: 0.3 });
-      r.page(7.4, ys[1], 3.2, 2.4, M, { rows: 3, delay: 1.0 });
-      [-1.2, 0, 1.2].forEach((dx, i) => r.box(7.4 + dx * 1.3, ys[2], 1.3, 1.8, E, { depth: 1, delay: 1.7 + i * 0.2 }));
-      r.pulse([[7.4, ys[0]], [7.4, ys[1]], [7.4, ys[2]]], E, { delay: 2.8 });
+      r.box(8.2, ys[0], 2.6, 2.2, E, { depth: 1.2, delay: 0.3 });
+      r.page(8.2, ys[1], 3.2, 2.4, M, { rows: 3, delay: 1.0 });
+      [-1.2, 0, 1.2].forEach((dx, i) => r.box(8.2 + dx * 1.3, ys[2], 1.3, 1.8, E, { depth: 1, delay: 1.7 + i * 0.2 }));
+      r.pulse([[8.2, ys[0]], [8.2, ys[1]], [8.2, ys[2]]], E, { delay: 2.8 });
     },
   },
 
+  // Slide 7: pilot timeline
   7: {
-    title: 'Sample order, assumed', h: 13,
-    draw(r) {
-      const parts = [
-        ['₹3,700', 'cost', M, 5.18, -3.3],
-        ['₹600', 'fee', R, 0.84, -1.2],
-        ['₹500', 'fulfil', W, 0.7, 0.9],
-        ['₹1,200', 'margin', E, 1.68, 3.0],
-      ];
-      let base = -5.4;
-      parts.forEach(([value, name, color, h, slot], i) => {
-        const cy = base + h / 2;
-        r.box(-7.2, cy, 3.2, h, color, { depth: 0.8, mode: 'rise', delay: i * 0.5 });
-        r.link(-5.5, cy, -4.4, slot, color, { thick: 0.12, delay: 0.5 + i * 0.5, dur: 0.3 });
-        r.label(name, -4.1, slot, color, { align: 'left', size: 0.8, delay: 0.6 + i * 0.5 });
-        r.label(value, 9.5, slot, color, { align: 'right', size: 0.7, delay: 0.7 + i * 0.5 });
-        base += h;
-      });
-    },
-  },
-
-  8: {
     title: 'Three-month pilot', h: 13,
     draw(r) {
       const xs = [-6.8, 0, 6.8];
@@ -324,6 +311,22 @@ const BOARDS = {
         r.label(name, xs[i], -1.6, i === 2 ? E : W, { size: 0.85, delay: 1.0 + i * 0.5 });
       });
       r.pulse([[-8.4, 1.0], [8.4, 1.0]], E, { delay: 2.8 });
+    },
+  },
+
+  // Slide 9: active buyers per quarter
+  9: {
+    title: 'Buyers per quarter, 2027', h: 13,
+    draw(r) {
+      const base = -4.2;
+      r.label('₹26.64 lakh sales', -9.5, 3.4, E, { align: 'left', size: 0.6, delay: 2.0 });
+      [['Q1', 6], ['Q2', 14], ['Q3', 22], ['Q4', 32]].forEach(([q, n], i) => {
+        const x = -6 + i * 4;
+        const h = n * 0.2;
+        r.box(x, base + h / 2, 2.6, h, i === 3 ? E : W, { depth: 0.8, mode: 'rise', delay: i * 0.5 });
+        r.label(String(n), x, base + h + 1.0, i === 3 ? E : W, { size: 0.55, delay: 0.5 + i * 0.5 });
+        r.label(q, x, -5.3, M, { size: 0.5, delay: i * 0.5 });
+      });
     },
   },
 };

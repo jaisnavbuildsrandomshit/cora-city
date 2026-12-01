@@ -1,12 +1,62 @@
 [
-  {"slide": 1, "step": 0, "id": "s01", "name": "Cora: packaging grown from corn"},
-  {"slide": 2, "step": 0, "id": "s02", "name": "The problem we solve"},
-  {"slide": 3, "step": 0, "id": "s03", "name": "Three materials from corn"},
-  {"slide": 4, "step": 0, "id": "s04", "name": "Limits and food-safe fit"},
-  {"slide": 5, "step": 0, "id": "s05", "name": "Who buys first"},
-  {"slide": 6, "step": 0, "id": "s06", "name": "Zomato Hyperpure"},
-  {"slide": 7, "step": 0, "id": "s07", "name": "A sample order"},
-  {"slide": 8, "step": 0, "id": "s08", "name": "Three months in Bengaluru"},
-  {"slide": 9, "step": 0, "id": "s09", "name": "Operations and service"},
-  {"slide": 10, "step": 0, "id": "s10", "name": "Decisions and next steps"}
+ {
+  "slide": 1,
+  "step": 0,
+  "id": "s01",
+  "name": "Cora."
+ },
+ {
+  "slide": 2,
+  "step": 0,
+  "id": "s02",
+  "name": "Vision and mission"
+ },
+ {
+  "slide": 3,
+  "step": 0,
+  "id": "s03",
+  "name": "Our team"
+ },
+ {
+  "slide": 4,
+  "step": 0,
+  "id": "s04",
+  "name": "Products and services"
+ },
+ {
+  "slide": 5,
+  "step": 0,
+  "id": "s05",
+  "name": "Customer personas"
+ },
+ {
+  "slide": 6,
+  "step": 0,
+  "id": "s06",
+  "name": "Partnerships"
+ },
+ {
+  "slide": 7,
+  "step": 0,
+  "id": "s07",
+  "name": "Our plan"
+ },
+ {
+  "slide": 8,
+  "step": 0,
+  "id": "s08",
+  "name": "2027 departmental goals"
+ },
+ {
+  "slide": 9,
+  "step": 0,
+  "id": "s09",
+  "name": "2027 growth projections"
+ },
+ {
+  "slide": 10,
+  "step": 0,
+  "id": "s10",
+  "name": "The investment ask"
+ }
 ]

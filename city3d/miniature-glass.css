@@ -186,3 +186,5 @@
 @media (prefers-reduced-motion: reduce) {
   .cityglass-card { transition: none; }
 }
+
+.cityglass-shot.cityglass-logo { object-fit: contain; background: #ffffffd9; padding: .3em .6em; max-width: 16em; flex: 1.4 1 0; }

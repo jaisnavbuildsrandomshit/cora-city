@@ -49,7 +49,8 @@ export function createMiniatureGlass(camera, stations, { lastSlide = 10 } = {}) 
     shotRow.replaceChildren(...(slide.images ?? []).map((src) => {
       const image = make('img', 'cityglass-shot');
       image.src = new URL(`./${src}`, import.meta.url).href;
-      image.alt = '';
+      image.alt = src.endsWith('.svg') ? 'Cora logo' : '';
+      if (src.endsWith('.svg')) image.classList.add('cityglass-logo');
       image.decoding = 'async';
       image.addEventListener('error', () => { image.remove(); hideIfEmpty(); }, { once: true });
       return image;

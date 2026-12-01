@@ -58,20 +58,13 @@ const SOURCES = [
   'Cora meeting agenda, 24 Nov 2026',
   'Cora materials dossier',
   'Cora project handoff notes (competitors, materials)',
-  'Cora investor pitch content (figures are assumptions)',
+  'Cora investor pitch content (figures are planning assumptions)',
 ];
 
 function referenceList(lines) {
   const list = el('ol', 'cityui-refs');
   for (const line of lines) {
-    const { name, url } = parseReference(line);
-    const item = el('li');
-    if (url) {
-      item.append(externalLink(name, url));
-    } else {
-      item.textContent = name;
-    }
-    list.append(item);
+    list.append(el('li', null, line));
   }
   return list;
 }

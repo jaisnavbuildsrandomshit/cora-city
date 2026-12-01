@@ -15,22 +15,22 @@ The miniature city, traffic and glass panels come from the earlier RAG City pres
 
 Ten slides, one stop each. The speaker for each slide is named at the start of its notes.
 
-1. **Cora: packaging grown from corn** (CEO) - what Cora is and the vision. Market Square.
-2. **The problem we solve** (CEO) - the mission; cost and performance block switching. Market Square.
-3. **Three materials from corn** (CTO) - TPS boxes, PLA film and starch foam. Tram District.
-4. **Limits and food-safe fit** (CTO) - heat, moisture and which product suits which job; CPLA is a candidate pending tests due 10 Dec 2026. Tram District.
-5. **Who buys first** (CMO) - cloud kitchens and restaurants as hypotheses; competitors. Civic Quarter.
-6. **Zomato Hyperpure: proposed sales channel** (CMO) - applying to list; compost claims say "industrial composting only". Civic Quarter.
-7. **A sample order (assumptions)** (CFO) - a Rs 6,000 order and the 20% contribution. East Village.
-8. **Three months in Bengaluru** (COO) - the pilot plan and go gates. School District.
-9. **Operations and customer service** (COO) - bulk, dry and cool; usage guide; 24-hour replies. Parkside.
-10. **Decisions and next steps** (CEO) - the four decisions and five action items; the finale pulls back over the whole city. Parkside.
+1. **Cora.** (CEO) - name, tagline "Sustainable packaging, grown from corn", logo. Market Square.
+2. **Vision and mission** (CEO) - the two statements. Market Square.
+3. **Our team** (CEO) - organisation chart: CEO, CTO, CMO, CFO, COO. Tram District.
+4. **Products and services** (CTO) - TPS boxes, PLA film, starch foam; CPLA hot-food tub is a candidate pending tests due 10 Dec 2026; bulk supply, usage guide, 24-hour replies. Tram District.
+5. **Who buys: customer personas** (CMO) - cloud-kitchen and restaurant buyers, as research-based hypotheses. Civic Quarter.
+6. **Partnerships** (CMO) - Zomato Hyperpure as a proposed channel (nothing confirmed); Cora Green Kitchen badge (marketing, not certification); launch offer. Civic Quarter.
+7. **Our plan** (COO) - three-month Bengaluru pilot and go gates (assumptions). East Village.
+8. **2027 departmental goals** (COO) - one goal per role. School District.
+9. **2027 growth projections** (CFO) - Rs 1,200 contribution on a Rs 6,000 order, break-even about 63 orders a month, Rs 26.64 lakh projected sales (assumptions). Parkside.
+10. **The investment ask** (CFO) - Rs 12 lakh for the pilot, with the split and the go/no-go justification; the CEO closes. Parkside, finale.
 
 The Sources button lists the plain-text sources (meeting minutes and agenda, materials dossier, handoff notes, pitch content).
 
 ## Product visuals
 
-Slides 1, 3, 4 and 6 show slowly turning 3D models of Cora's products in the city (a TPS takeaway box, a CPLA tub, a PLA film roll, starch-foam loose fill and a stack of boxes). Slides 3 and 4 also show small product images in the glass panel. They are procedural concept renders built in `city3d/cora-products.js`, not photos of tested products, and the panel labels them "Concept render".
+Slides 1, 4 and 6 show slowly turning 3D models of Cora's products in the city (a TPS takeaway box, a CPLA tub, a PLA film roll, starch-foam loose fill and a stack of boxes). Slides 1 and 4 also show images (the logo, and box, tub, film and foam) in the glass panel. They are procedural concept renders built in `city3d/cora-products.js`, not photos of tested products, and the panel labels them "Concept render".
 
 ## Honesty notes
 

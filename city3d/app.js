@@ -142,7 +142,7 @@ function showScene(index, snapLighting = false) {
       diagrams.show(slide, step, diagramAnchor(index));
     } catch (error) { console.error('3D diagrams failed; switching them off.', error); diagrams = null; }
   }
-  products?.show(stop.products);
+  products?.show(stop.products, stop.slide);
   if (glass && slide) glass.show(slide, stop, Boolean(diagrams?.has(slide.n) || stop.products), slideIndex + 1);
 }
 
