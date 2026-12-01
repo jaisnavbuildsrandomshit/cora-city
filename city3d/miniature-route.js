@@ -25,12 +25,12 @@ export const miniatureFlyover = [
 const SHOTS = {
   1: { side: -6, rise: 7.5, back: 11, fov: 50, ndc: [0.6, 0.18], aim: [2, 0.9, -2], products: { items: ['box'], ndc: [0.52, -0.12], size: 0.34 } },
   2: { side: 1.5, rise: 5, back: 9, fov: 48, ndc: [0.66, 0.1] },
-  3: { side: -4, rise: 7, back: 12, fov: 50, ndc: [0.5, 0.4], products: { items: ['box', 'film', 'foam'], below: true, size: 0.4 } },
-  4: { side: 3.2, rise: 6, back: 10, fov: 48, ndc: [0.5, 0.42], products: { items: ['cpla', 'box'], below: true, size: 0.4 } },
+  3: { side: -4, rise: 7, back: 12, fov: 50, ndc: [0.64, 0.4], products: { items: ['box', 'film', 'foam'], below: true, size: 0.4 } },
+  4: { side: 3.2, rise: 6, back: 10, fov: 48, ndc: [0.64, 0.42], products: { items: ['cpla', 'box'], below: true, size: 0.4 } },
   5: { side: -7, rise: 8, back: 11, fov: 48, ndc: [0.66, 0.05] },
-  6: { side: 2.5, rise: 5, back: 10.5, fov: 48, ndc: [0.5, 0.4], products: { items: ['stack'], below: true, size: 0.4 } },
-  7: { side: 0, rise: 7, back: 12.5, fov: 50, ndc: [0.52, 0.0] },
-  8: { side: -4, rise: 6.5, back: 10.5, fov: 48, ndc: [0.52, 0.04] },
+  6: { side: 2.5, rise: 5, back: 10.5, fov: 48, ndc: [0.64, 0.4], products: { items: ['stack'], below: true, size: 0.4 } },
+  7: { side: 0, rise: 7, back: 12.5, fov: 50, ndc: [0.64, 0.0] },
+  8: { side: -4, rise: 6.5, back: 10.5, fov: 48, ndc: [0.64, 0.04] },
   9: { side: -3.5, rise: 6, back: 9, fov: 48, ndc: [0.66, 0.2] },
 };
 
@@ -131,7 +131,7 @@ export function miniatureRoute(stops, stations) {
       // Slide changes inside a station and ordinary hops are level tracks; the long routes are
       // reserved for chapter turns and the finale.
       move: 'track',
-      duration: finale ? 9 : direct ? 6.5 : stationChange ? 7 : 3.6,
+      duration: finale ? 9 : direct ? 8 : stationChange ? 7 : 3.6,
       via,
       diagram,
       products: shot.products ? displayAt(position, target, shot.fov, panel, shot.products) : null,

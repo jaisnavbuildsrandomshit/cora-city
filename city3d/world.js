@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from './vendor/GLTFLoader.js';
 import { RGBELoader } from './vendor/RGBELoader.js';
-import { createStreetLighting } from './miniature-light-pools.js';
+import { createStreetLighting } from './miniature-light-pools.js?v=20261201c';
 
 const FALLBACK_SKY_URL = new URL('./assets/sky.hdr', import.meta.url).href;
 const SKY_URL = new URL('./assets/sky-lowsun.hdr', import.meta.url).href;   // sun direction is measured from whichever loads

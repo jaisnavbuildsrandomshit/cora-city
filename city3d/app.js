@@ -88,7 +88,7 @@ async function loadJSON(path) {
 }
 
 async function loadModule(file, name) {
-  const module = await import(file);
+  const module = await import(file + '?v=20261201c');
   if (typeof module[name] !== 'function') throw new Error(`${file} does not export ${name}()`);
   return module[name];
 }
@@ -341,7 +341,7 @@ async function start() {
     if (!miniature) return (await loadJSON('../content/billboards.json')).billboards;
     const [stations, { miniatureRoute, miniatureFlyover }] = await Promise.all([
       loadJSON('../content/miniature-stations.json'),
-      import('./miniature-route.js'),
+      import('./miniature-route.js?v=20261201c'),
     ]);
     stops = miniatureRoute(stops, stations);
     introWaypoints = miniatureFlyover;
@@ -376,8 +376,8 @@ async function start() {
   await attempt('The 3D city could not be shown', async () => {
     if (miniature) {
       const [{ createMiniatureGlass }, { createMiniatureTraffic }] = await Promise.all([
-        import('./miniature-glass.js'),
-        import('./miniature-traffic.js'),
+        import('./miniature-glass.js?v=20261201c'),
+        import('./miniature-traffic.js?v=20261201c'),
       ]);
       glass = createMiniatureGlass(world.camera, locations, { lastSlide: slides.at(-1).n });
       traffic = createMiniatureTraffic(world.scene, { reduced: new URLSearchParams(location.search).get('quality') === 'low' });

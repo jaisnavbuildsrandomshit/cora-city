@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { lightPoolTexture } from './miniature-light-pools.js';
+import { lightPoolTexture } from './miniature-light-pools.js?v=20261201c';
 
 function streetLoop(left, right, north, south, radius = 1.15) {
   const corners = [[left, north], [right, north], [right, south], [left, south]]

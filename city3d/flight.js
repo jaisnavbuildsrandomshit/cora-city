@@ -172,6 +172,17 @@ function makeLeg(stops, k, calm = false) {
   let swing = Math.atan2(b.pos.x - pivot.x, b.pos.z - pivot.z) - th0;
   swing = Math.atan2(Math.sin(swing), Math.cos(swing)); // shortest way round
 
+  // Calm (miniature) tracks turn the view by yaw and pitch rather than sliding the look target,
+  // so the camera glides straight and turns gently instead of swinging sideways.
+  const viewOf = (p) => {
+    const d = p.tgt.clone().sub(p.pos);
+    const reach = d.length();
+    return { reach, yaw: Math.atan2(d.x, d.z), pitch: Math.asin(clamp(d.y / (reach || 1), -1, 1)) };
+  };
+  const va = viewOf(a);
+  const vb = viewOf(b);
+  const turn = Math.atan2(Math.sin(vb.yaw - va.yaw), Math.cos(vb.yaw - va.yaw));
+
   /* q is the geometric parameter, 0 at stop k-1 and 1 at stop k. */
   function at(q, out) {
     tgtCurve(q, out.tgt);
@@ -181,6 +192,14 @@ function makeLeg(stops, k, calm = false) {
         if (routed) posCurve(q, out.pos);
         else out.pos.lerpVectors(a.pos, b.pos, q);
         out.pos.y = lerp(a.pos.y, b.pos.y, smooth(q));
+        if (calm) {
+          const k = smooth(clamp(q, 0, 1));
+          const yaw = va.yaw + turn * k;
+          const pitch = lerp(va.pitch, vb.pitch, k);
+          out.tgt.set(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch))
+            .multiplyScalar(lerp(va.reach, vb.reach, k))
+            .add(out.pos);
+        }
         break;
       case 'orbit':
         if (routed || r0 < 1 || r1 < 1) {
