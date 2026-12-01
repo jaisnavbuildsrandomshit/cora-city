@@ -60,9 +60,9 @@ function makeMaterials(own) {
       color: 0xf6f8f9, roughness: 0.2, clearcoat: 0.6, clearcoatRoughness: 0.22, side: THREE.DoubleSide,
     })),
     film: own.keep(new THREE.MeshPhysicalMaterial({
-      color: 0xd9f1e4, roughness: 0.08, metalness: 0, transmission: 0.9, thickness: 0.5,
-      ior: 1.45, attenuationColor: new THREE.Color(0xc8ecd8), attenuationDistance: 1.4,
-      specularIntensity: 1,
+      color: 0xd9f1e4, roughness: 0.08, metalness: 0, transparent: true, opacity: 0.55,
+      clearcoat: 0.6, clearcoatRoughness: 0.1, ior: 1.45, specularIntensity: 1,
+      side: THREE.DoubleSide, depthWrite: false,   // plain alpha blending: transmission costs a whole extra scene pass
     })),
     sheet: own.keep(new THREE.MeshPhysicalMaterial({
       color: 0xb4e0c8, roughness: 0.05, transparent: true, opacity: 0.62, clearcoat: 1,

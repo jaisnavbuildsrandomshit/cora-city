@@ -257,6 +257,9 @@ export function createUI({ slides, stops, onGo, miniature = false, onFlyover = n
     else url.searchParams.set('city', 'miniature');
     cityLink.href = url.href;
     indexDialog.body.replaceChildren(...(miniature ? [] : [cityLink]), list);   // the Toronto route holds no Cora camera shots
+    const qualityNote = el('p', null, 'Slow computer? Add ?quality=low to the address.');
+    qualityNote.style.cssText = 'font-size:.78em;opacity:.6;margin:.8em 0 0';
+    indexDialog.body.append(qualityNote);
     if (onFlyover) indexDialog.body.insertBefore(flyoverButton, list);
     if (onLighting) indexDialog.body.insertBefore(lightingButton, list);
     indexDialog.dialog.showModal();

@@ -45,6 +45,7 @@ const PROPS = [
 const FADE_START = 0.85;
 // Adaptive quality
 const SLOW_MS = 22;
+const LOW_QUALITY = new URLSearchParams(location.search).get('quality') === 'low';
 const FAST_MS = 17.5;
 const SLOW_SECONDS = 2;
 const FAST_SECONDS = 8;
@@ -208,6 +209,9 @@ export async function createWorld({ canvas, onProgress, miniature = false }) {
     { tier: 'low', pixelRatio: basePixelRatio, shadows: true, shadowMap: 1024, shadowExtent: 0.65, nearProps: false },
     { tier: 'low', pixelRatio: basePixelRatio, shadows: true, shadowMap: 1024, shadowExtent: 0.65, nearProps: true },
     { tier: 'low', pixelRatio: basePixelRatio * 0.8, shadows: true, shadowMap: 1024, shadowExtent: 0.65, nearProps: true },
+    // Last resorts for weak machines: drop shadows and the glass blur, then resolution.
+    { tier: 'minimal', pixelRatio: basePixelRatio * 0.8, shadows: false, shadowMap: 1024, shadowExtent: 0.65, nearProps: true },
+    { tier: 'minimal', pixelRatio: basePixelRatio * 0.65, shadows: false, shadowMap: 1024, shadowExtent: 0.65, nearProps: true },
   ];
   const quality = { ...levels[0] };
   let level = 0;
@@ -231,6 +235,8 @@ export async function createWorld({ canvas, onProgress, miniature = false }) {
     Object.assign(quality, levels[level]);
     if (renderer.getPixelRatio() !== quality.pixelRatio) renderer.setPixelRatio(quality.pixelRatio);
     applyShadowMap();
+    if (sun.castShadow !== quality.shadows) sun.castShadow = quality.shadows;
+    document.documentElement.classList.toggle('cora-lowfx', level >= 5 || LOW_QUALITY);
     lastHalf = 0;   // redraw the shadow map with the new size and extent
     for (const { userData } of props) {
       const far = quality.nearProps ? userData.prop.lowFar : userData.prop.far;
@@ -250,7 +256,8 @@ export async function createWorld({ canvas, onProgress, miniature = false }) {
     sinceUpgrade += s;
     if (settle > 0) { settle -= s; return; }
 
-    slowFor = averageMs > SLOW_MS ? slowFor + s : 0;
+    // Very slow frames (over ~40 ms) count double, so a weak PC steps down within a second or two.
+    slowFor = averageMs > SLOW_MS ? slowFor + s * (averageMs > 40 ? 2 : 1) : 0;
     fastFor = averageMs < FAST_MS ? fastFor + s : 0;
     if (slowFor >= SLOW_SECONDS && level < levels.length - 1) {
       // An upgrade that did not hold is never retried.
@@ -264,6 +271,12 @@ export async function createWorld({ canvas, onProgress, miniature = false }) {
   }
 
   applyShadowMap();
+  if (LOW_QUALITY) {
+    // ?quality=low: weakest-machine tier from the start (no shadows, pixel ratio 1, no blur).
+    levels.push({ tier: 'low-fixed', pixelRatio: 1, shadows: false, shadowMap: 1024, shadowExtent: 0.65, nearProps: true });
+    applyLevel(levels.length - 1);
+    ceiling = level;
+  }
 
   // ---- warm up: compile shaders and upload everything ----------------------
   report(0.86, 'Compiling shaders');

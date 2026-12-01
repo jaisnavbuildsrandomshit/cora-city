@@ -190,7 +190,7 @@ function makeRacer(fleet, geometry, shadowGeometry, shadowMaterial, lamps, beamM
   };
 }
 
-export function createMiniatureTraffic(scene) {
+export function createMiniatureTraffic(scene, { reduced = false } = {}) {
   const fleet = new THREE.Group();
   fleet.name = 'Miniature moving traffic';
   scene.add(fleet);
@@ -198,7 +198,7 @@ export function createMiniatureTraffic(scene) {
     { path: streetLoop(-29.8, 31.8, -22.8, 22.8), count: 11, speed: 4.0 },
     { path: streetLoop(-13.8, 15.8, -6.8, 6.8), count: 6, speed: 3.25 },
   ];
-  for (const loop of loops) loop.length = loop.path.getLength();
+  for (const loop of loops) { loop.length = loop.path.getLength(); if (reduced) loop.count = Math.ceil(loop.count / 2); }
   const count = loops.reduce((sum, loop) => sum + loop.count, 0);
   const geometry = new THREE.BoxGeometry(1, 1, 1);
   const paint = new THREE.MeshStandardMaterial({ roughness: 0.72 });

@@ -38,12 +38,12 @@
   background:
     radial-gradient(ellipse at 7% -25%, #ffffff39, transparent 45%),
     radial-gradient(ellipse at 111% 127%, #eaf7ff25, transparent 52%),
-    rgb(242 248 255 / .72);
+    rgb(242 248 255 / .8);
   box-shadow:
     inset 0 1px 0 #ffffffad, inset 0 -2px 12px #b3d9fa20,
     0 3px 12px #1022373e, 0 24px 55px #13233859;
-  -webkit-backdrop-filter: blur(24px) saturate(150%);
-  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
+  backdrop-filter: blur(10px) saturate(140%);
   transition: opacity 300ms ease, transform 380ms cubic-bezier(.2,.7,.3,1);
 }
 
@@ -108,10 +108,10 @@
   border-radius: 100px;
   padding: .36em .82em;
   color: #f4fbff;
-  background: rgb(14 28 44 / .62);
+  background: rgb(14 28 44 / .72);
   box-shadow: inset 0 1px 0 #ffffff2e, 0 3px 14px #17283b66;
-  -webkit-backdrop-filter: blur(14px) saturate(135%);
-  backdrop-filter: blur(14px) saturate(135%);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
   font-size: clamp(12px, 1.15vw, 23px);
   line-height: 1.2;
   font-weight: 650;
@@ -188,3 +188,10 @@
 }
 
 .cityglass-shot.cityglass-logo { object-fit: contain; background: #ffffffd9; padding: .3em .6em; max-width: 16em; flex: 1.4 1 0; }
+
+/* Low-quality mode (?quality=low or automatic fallback): no backdrop blur over the live canvas. */
+.cora-lowfx [class*="cityglass-"] {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+.cora-lowfx .cityglass-card { background-color: rgb(242 248 255 / .93); }

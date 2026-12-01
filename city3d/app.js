@@ -238,6 +238,7 @@ function route() {
 
 function frame(time) {
   frameId = requestAnimationFrame(frame);
+  if (lastTime >= 0 && time - lastTime < 14) return;   // cap at ~60 fps on 120/144 Hz displays
   const dt = lastTime < 0 ? 0 : Math.min(MAX_DT, Math.max(0, (time - lastTime) / 1000));
   lastTime = time;
   try {
@@ -348,7 +349,7 @@ async function start() {
         import('./miniature-traffic.js'),
       ]);
       glass = createMiniatureGlass(world.camera, locations, { lastSlide: slides.at(-1).n });
-      traffic = createMiniatureTraffic(world.scene);
+      traffic = createMiniatureTraffic(world.scene, { reduced: new URLSearchParams(location.search).get('quality') === 'low' });
       try {
         const createCoraProducts = await loadModule('./cora-products.js', 'createCoraProducts');
         products = createCoraProducts({ scene: world.scene, camera: world.camera });
