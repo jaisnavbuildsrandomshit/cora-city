@@ -15,7 +15,7 @@ The miniature city, traffic and glass panels come from the earlier RAG City pres
 
 Ten slides, one stop each. The speaker for each slide is named at the start of its notes.
 
-1. **Cora.** (CEO) - name, tagline "Sustainable packaging, grown from corn", logo. Market Square.
+1. **Cora.** (CEO) - name, tagline "Packaging that grows back", logo. Market Square.
 2. **Vision and mission** (CEO) - the two statements. Market Square.
 3. **Our team** (CEO) - organisation chart: CEO, CTO, CMO, CFO, COO. Tram District.
 4. **Products and services** (CTO) - TPS boxes, PLA film, starch foam; CPLA hot-food tub is a candidate pending tests due 10 Dec 2026; bulk supply, usage guide, 24-hour replies. Tram District.

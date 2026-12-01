@@ -22,7 +22,7 @@ const SUN_INTENSITY = 4.5;
 const SUN_COLOR = 0xffe9cc;
 const SUN_DIR = new THREE.Vector3(0, 1, 0);   // set from the HDR at load (findSun)
 // Resolution
-const MAX_PIXEL_RATIO = 1.0;
+const MAX_PIXEL_RATIO = 2;      // native resolution on HiDPI screens, capped at 2x
 
 // Shadows (never switched off; lower tiers use a smaller map and box)
 const SHADOW_HALF_STEPS = [64, 88, 116];   // metres; quantised so texels stay stable
@@ -59,7 +59,9 @@ export async function createWorld({ canvas, onProgress, miniature = false }) {
   renderer.toneMappingExposure = EXPOSURE;
   // Shading cost is per pixel and dominates on integrated graphics: 1.5 missed the frame
 // budget by itself, so the ratio is capped at 1.0 (MSAA still smooths edges).
-  const basePixelRatio = Math.min(window.devicePixelRatio || 1, MAX_PIXEL_RATIO);
+  const basePixelRatio = LOW_QUALITY ? 1 : Math.min(window.devicePixelRatio || 1, MAX_PIXEL_RATIO);
+  const midRatio = Math.max(1, Math.min(basePixelRatio, 1.5));
+  const lowRatio = Math.max(1, Math.min(basePixelRatio, 1.25));
   renderer.setPixelRatio(basePixelRatio);
   const startW = canvas.clientWidth || window.innerWidth;
   const startH = canvas.clientHeight || window.innerHeight;
@@ -206,12 +208,12 @@ export async function createWorld({ canvas, onProgress, miniature = false }) {
   const levels = [
     { tier: 'high', pixelRatio: basePixelRatio, shadows: true, shadowMap: 2048, shadowExtent: 1, nearProps: false },
     { tier: 'medium', pixelRatio: basePixelRatio, shadows: true, shadowMap: 1024, shadowExtent: 1, nearProps: false },
-    { tier: 'low', pixelRatio: basePixelRatio, shadows: true, shadowMap: 1024, shadowExtent: 0.65, nearProps: false },
-    { tier: 'low', pixelRatio: basePixelRatio, shadows: true, shadowMap: 1024, shadowExtent: 0.65, nearProps: true },
-    { tier: 'low', pixelRatio: basePixelRatio * 0.8, shadows: true, shadowMap: 1024, shadowExtent: 0.65, nearProps: true },
+    { tier: 'low', pixelRatio: midRatio, shadows: true, shadowMap: 1024, shadowExtent: 0.65, nearProps: false },
+    { tier: 'low', pixelRatio: midRatio, shadows: true, shadowMap: 1024, shadowExtent: 0.65, nearProps: true },
+    { tier: 'low', pixelRatio: lowRatio, shadows: true, shadowMap: 1024, shadowExtent: 0.65, nearProps: true },
     // Last resorts for weak machines: drop shadows and the glass blur, then resolution.
-    { tier: 'minimal', pixelRatio: basePixelRatio * 0.8, shadows: false, shadowMap: 1024, shadowExtent: 0.65, nearProps: true },
-    { tier: 'minimal', pixelRatio: basePixelRatio * 0.65, shadows: false, shadowMap: 1024, shadowExtent: 0.65, nearProps: true },
+    { tier: 'minimal', pixelRatio: 1, shadows: false, shadowMap: 1024, shadowExtent: 0.65, nearProps: true },
+    { tier: 'minimal', pixelRatio: 1, shadows: false, shadowMap: 1024, shadowExtent: 0.65, nearProps: true },
   ];
   const quality = { ...levels[0] };
   let level = 0;
